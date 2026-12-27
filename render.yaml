@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: educrm-zero-trust
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: ENABLE_DEMO_SIMULATION
+        value: "true"
+      - key: CAMPUS_ENROLLMENT_CODE
+        value: CAMPUS-2027
+      - key: OFFICE_ALLOWED_CIDRS
+        value: 10.24.0.0/16,192.168.10.0/24,172.16.4.0/24
+      - key: SLA_FIRST_RESPONSE_HOURS
+        value: "4"
+      - key: SLA_FOLLOWUP_HOURS
+        value: "48"
