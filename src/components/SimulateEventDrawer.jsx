@@ -151,17 +151,17 @@ export default function SimulateEventDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="fixed inset-0 bg-slate-950/35 backdrop-blur-[1px]" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-xl bg-white h-full border-l border-slate-200 flex flex-col shadow-2xl">
+      <div className="fixed inset-0 bg-[#141413]/25" onClick={onClose} />
+      <div className="relative z-10 w-full max-w-xl bg-white h-full border-l border-[#E5E3DC] flex flex-col shadow-xl">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#E5E3DC] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#ECF5EE] border border-[#D2E0D6] text-[#166534] flex items-center justify-center">
               <Radio className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-950">Simulate Incoming Event</h2>
-              <p className="text-[11px] text-slate-500">
+              <h2 className="text-sm font-bold text-[#141413]">Simulate Incoming Event</h2>
+              <p className="text-[11px] text-[#6E6C66]">
                 Test live omnichannel ingestion &amp; automatic local PII redaction
               </p>
             </div>
@@ -169,7 +169,7 @@ export default function SimulateEventDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+            className="p-1.5 rounded-lg text-[#6E6C66] hover:text-[#141413] hover:bg-[#F4F3EE] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -178,7 +178,7 @@ export default function SimulateEventDrawer({
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-5">
           <div>
-            <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#6E6C66] font-semibold mb-2">
               Quick Scenarios
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -187,7 +187,7 @@ export default function SimulateEventDrawer({
                   key={p.label}
                   type="button"
                   onClick={() => applyPreset(p)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-transparent hover:border-blue-200 transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-md text-xs font-medium bg-[#F4F3EE] hover:bg-[#ECF5EE] text-[#141413] hover:text-[#14532D] border border-[#E5E3DC] hover:border-[#C7DEC9] transition-colors cursor-pointer"
                 >
                   {p.label}
                 </button>
@@ -197,13 +197,13 @@ export default function SimulateEventDrawer({
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className="block text-xs font-semibold text-[#141413] mb-1.5">
                 Target Student
               </label>
               <select
                 value={leadId}
                 onChange={(e) => setLeadId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                className="w-full rounded-lg border border-[#E5E3DC] bg-white px-3 py-2 text-xs text-[#141413] focus:outline-none focus:border-[#166534]"
               >
                 {leadsIndex.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -214,7 +214,7 @@ export default function SimulateEventDrawer({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Channel</label>
+              <label className="block text-xs font-semibold text-[#141413] mb-1.5">Channel</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {CHANNEL_OPTIONS.map((ch) => {
                   const Icon = ch.icon;
@@ -228,10 +228,10 @@ export default function SimulateEventDrawer({
                         if (ch.id === 'WALK_IN') setDirection('IN_PERSON');
                         else if (direction === 'IN_PERSON') setDirection('INBOUND');
                       }}
-                      className={`px-2.5 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      className={`px-2.5 py-2 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                         active
-                          ? 'bg-slate-900 text-white border-slate-900'
-                          : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                          ? 'bg-[#166534] text-white border-[#166534]'
+                          : 'bg-white text-[#6E6C66] border-[#E5E3DC] hover:text-[#141413]'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -244,12 +244,12 @@ export default function SimulateEventDrawer({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Direction</label>
+                <label className="block text-xs font-semibold text-[#141413] mb-1">Direction</label>
                 <select
                   value={channel === 'WALK_IN' ? 'IN_PERSON' : direction}
                   disabled={channel === 'WALK_IN'}
                   onChange={(e) => setDirection(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 disabled:bg-slate-50"
+                  className="w-full rounded-lg border border-[#E5E3DC] bg-white px-3 py-2 text-xs text-[#141413] disabled:bg-[#F7F6F2]"
                 >
                   <option value="INBOUND">Inbound</option>
                   <option value="OUTBOUND">Outbound</option>
@@ -257,11 +257,11 @@ export default function SimulateEventDrawer({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Sender</label>
+                <label className="block text-xs font-semibold text-[#141413] mb-1">Sender</label>
                 <select
                   value={actorType}
                   onChange={(e) => setActorType(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900"
+                  className="w-full rounded-lg border border-[#E5E3DC] bg-white px-3 py-2 text-xs text-[#141413]"
                 >
                   <option value="STUDENT">Student Applicant</option>
                   <option value="GUARDIAN">Parent / Guardian</option>
@@ -272,45 +272,45 @@ export default function SimulateEventDrawer({
 
             {(channel === 'CALL' || channel === 'VIDEO_CALL') && (
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Duration (sec)</label>
+                <label className="block text-xs font-semibold text-[#141413] mb-1">Duration (sec)</label>
                 <input
                   type="number"
                   min={1}
                   value={durationSec}
                   onChange={(e) => setDurationSec(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+                  className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2 text-xs font-mono"
                 />
               </div>
             )}
 
             {channel === 'WALK_IN' && (
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Campus Desk</label>
+                <label className="block text-xs font-semibold text-[#141413] mb-1">Campus Desk</label>
                 <input
                   type="text"
                   value={desk}
                   onChange={(e) => setDesk(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                  className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2 text-xs"
                 />
               </div>
             )}
 
             {channel === 'EMAIL' && (
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Subject</label>
+                <label className="block text-xs font-semibold text-[#141413] mb-1">Subject</label>
                 <input
                   type="text"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                  className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2 text-xs"
                 />
               </div>
             )}
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-700">Incoming Message</label>
-                <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full">
+                <label className="text-xs font-semibold text-[#141413]">Incoming Message</label>
+                <span className="text-[11px] font-medium text-[#14532D] bg-[#ECF5EE] border border-[#C7DEC9] px-2 py-0.5 rounded-full">
                   Local PII Scrubber Active
                 </span>
               </div>
@@ -319,15 +319,15 @@ export default function SimulateEventDrawer({
                 required
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                className="w-full rounded-lg border border-[#E5E3DC] px-3.5 py-2.5 text-xs text-[#141413] focus:outline-none focus:border-[#166534]"
               />
             </div>
 
-            <div className="border border-slate-200/80 rounded-xl bg-slate-50/70">
+            <div className="border border-[#E5E3DC] rounded-lg bg-[#F7F6F2]">
               <button
                 type="button"
                 onClick={() => setShowJsonPreview((v) => !v)}
-                className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs text-slate-600 hover:text-slate-900 cursor-pointer"
+                className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs text-[#6E6C66] hover:text-[#141413] cursor-pointer"
               >
                 <span className="inline-flex items-center gap-1.5 font-medium">
                   <Code2 className="w-3.5 h-3.5" />
@@ -336,36 +336,36 @@ export default function SimulateEventDrawer({
                 <span className="text-[11px]">{showJsonPreview ? 'Hide' : 'Show'}</span>
               </button>
               {showJsonPreview && (
-                <pre className="px-3.5 pb-3 text-[11px] font-mono text-slate-700 overflow-x-auto border-t border-slate-200/70 pt-2">
+                <pre className="px-3.5 pb-3 text-[11px] font-mono text-[#141413] overflow-x-auto border-t border-[#E5E3DC] pt-2">
                   {JSON.stringify(buildPayload(), null, 2)}
                 </pre>
               )}
             </div>
 
             {error && (
-              <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2">
+              <div className="text-xs text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3.5 py-2">
                 {error}
               </div>
             )}
 
             {result && (
-              <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 space-y-2.5">
+              <div className="swiss-vault rounded-lg p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-emerald-900 inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span className="text-xs font-bold text-[#14532D] inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#166534]" />
                     Ingested &amp; Added to Timeline
                   </span>
-                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-900 text-white">
+                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white text-[#14532D] border border-[#C7DEC9]">
                     {result.redactionReport?.processingBadge || 'Redacted • Local'}
                   </span>
                 </div>
-                <div className="text-xs text-slate-800 bg-white border border-emerald-200/80 rounded-lg p-3">
-                  <div className="text-[10px] text-slate-400 uppercase mb-1">
-                    Stored Safely ({result.redactionReport?.piiRedactedCount || 0} raw PII tokens scrubbed • 0 external AI calls)
+                <div className="text-xs text-[#141413] bg-white border border-[#D2E0D6] rounded-md p-3">
+                  <div className="text-[10px] text-[#6E6C66] uppercase mb-1">
+                    Stored Safely ({result.redactionReport?.piiRedactedCount || 0} raw PII tokens scrubbed • 0 ext AI)
                   </div>
                   <p>{result.interaction?.redactedContent}</p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-emerald-800">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#14532D]">
                   <span>Intent: <strong>{result.interaction?.intentTag}</strong></span>
                   <span>•</span>
                   <span>Audit: <strong>{result.auditId}</strong></span>
@@ -373,18 +373,18 @@ export default function SimulateEventDrawer({
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E5E3DC]">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-[#E5E3DC] text-xs font-semibold text-[#6E6C66] hover:bg-[#F7F6F2] cursor-pointer"
               >
                 Close
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#166534] hover:bg-[#14532D] text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4" />
                 {submitting ? 'Ingesting...' : 'Fire Live Event'}

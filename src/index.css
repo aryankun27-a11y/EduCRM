@@ -2,20 +2,30 @@
 
 @layer base {
   :root {
-    --canvas-bg: #f6f5f1;
-    --surface-card: #ffffff;
-    --obsidian: #0c111d;
-    --obsidian-elevated: #131b2e;
-    --accent-teal: #0f766e;
-    --accent-jade: #10b981;
-    --border-warm: #e7e5df;
+    --swiss-canvas: #f7f6f2;
+    --swiss-surface: #ffffff;
+    --swiss-soft: #f4f3ee;
+    --swiss-border: #e5e3dc;
+    --swiss-ink: #141413;
+    --swiss-muted: #6e6c66;
+    --pine: #166534;
+    --pine-dark: #14532d;
+    --pine-vault: #f2f6f3;
+    --pine-border: #d2e0d6;
+    --alert-crimson: #b91c1c;
   }
 
   body {
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: var(--canvas-bg);
-    color: var(--obsidian);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--swiss-canvas);
+    color: var(--swiss-ink);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   code,
@@ -25,69 +35,20 @@
   }
 }
 
-/* Custom subtle animations for Login Security Preview & UI polish */
-@keyframes scanBeam {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(220%);
-    opacity: 0;
-  }
-}
-
-@keyframes floatSubtle {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.25);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.25);
-    opacity: 0;
-  }
-}
-
-.animate-scan-beam {
-  animation: scanBeam 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.animate-float-subtle {
-  animation: floatSubtle 4.5s ease-in-out infinite;
-}
-
-.animate-pulse-ring {
-  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-}
-
-/* Warm architectural card elevation */
-.crm-card {
+/* Crisp Swiss architectural card — flat 1px hairline, subtle depth */
+.swiss-card {
   background-color: #ffffff;
-  border: 1px solid #e7e5df;
-  box-shadow: 0 1px 2px rgba(12, 17, 29, 0.03), 0 8px 24px -16px rgba(12, 17, 29, 0.08);
+  border: 1px solid #e5e3dc;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025);
 }
 
-/* Subtle refined scrollbars */
+/* Subtle recessed Alpine sage vault inset (no harsh black slabs) */
+.swiss-vault {
+  background-color: #f2f6f3;
+  border: 1px solid #d2e0d6;
+}
+
+/* Clean restrained scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -96,11 +57,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d6d3cb;
+  background: #d8d5cc;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #b5b1a6;
 }
 
 /* Anti-Exfiltration: Disable text selection on sensitive student PII & timeline surfaces */

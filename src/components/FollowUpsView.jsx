@@ -79,33 +79,52 @@ export default function FollowUpsView({
         : pendingList;
 
   return (
-    <div className="space-y-5">
-      {/* Clean Summary Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="crm-card rounded-2xl p-4">
-          <div className="text-xs font-medium text-stone-500">Overdue Follow-ups</div>
-          <div className={`text-2xl font-extrabold mt-1 ${overdueList.length > 0 ? 'text-rose-600' : 'text-emerald-700'}`}>
-            {overdueList.length}
+    <div className="space-y-4">
+      {/* Unified Swiss 3-Column KPI Strip */}
+      <div className="swiss-card rounded-xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E3DC]">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between">
+            <span
+              className={`text-2xl font-extrabold font-mono ${
+                overdueList.length > 0 ? 'text-[#B91C1C]' : 'text-[#141413]'
+              }`}
+            >
+              {overdueList.length}
+            </span>
+            <span
+              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                overdueList.length > 0
+                  ? 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]'
+                  : 'bg-[#ECF5EE] text-[#14532D] border-[#C7DEC9]'
+              }`}
+            >
+              {overdueList.length > 0 ? 'Priority' : 'On Track'}
+            </span>
           </div>
-          <div className="text-[11px] text-stone-400 mt-0.5">Needs immediate outreach</div>
+          <div className="text-xs text-[#6E6C66] mt-1.5">Overdue Follow-ups</div>
         </div>
 
-        <div className="crm-card rounded-2xl p-4">
-          <div className="text-xs font-medium text-stone-500">Total Pending</div>
-          <div className="text-2xl font-extrabold text-[#0C111D] mt-1">{pendingList.length}</div>
-          <div className="text-[11px] text-stone-400 mt-0.5">Active scheduled reminders</div>
+        <div className="px-5 py-4">
+          <div className="text-2xl font-extrabold font-mono text-[#141413]">{pendingList.length}</div>
+          <div className="text-xs text-[#6E6C66] mt-1.5">Total Pending Reminders</div>
         </div>
 
-        <div className="crm-card rounded-2xl p-4">
-          <div className="text-xs font-medium text-stone-500">Completed</div>
-          <div className="text-2xl font-extrabold text-emerald-700 mt-1">{completedList.length}</div>
-          <div className="text-[11px] text-stone-400 mt-0.5">Logged to immutable audit trail</div>
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between">
+            <span className="text-2xl font-extrabold font-mono text-[#14532D]">
+              {completedList.length}
+            </span>
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#ECF5EE] text-[#14532D] border border-[#C7DEC9]">
+              Audit Logged
+            </span>
+          </div>
+          <div className="text-xs text-[#6E6C66] mt-1.5">Completed</div>
         </div>
       </div>
 
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl bg-white border border-slate-200/80 p-1">
+        <div className="inline-flex rounded-lg bg-white border border-[#E5E3DC] p-0.5">
           {[
             { id: 'PENDING', label: `Pending (${pendingList.length})` },
             { id: 'OVERDUE', label: `Overdue (${overdueList.length})` },
@@ -115,10 +134,10 @@ export default function FollowUpsView({
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 filter === tab.id
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:text-slate-950'
+                  ? 'bg-[#166534] text-white'
+                  : 'text-[#6E6C66] hover:text-[#141413]'
               }`}
             >
               {tab.label}
@@ -129,7 +148,7 @@ export default function FollowUpsView({
         <button
           type="button"
           onClick={loadReminders}
-          className="px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 hover:bg-slate-50 text-xs font-medium text-slate-600 inline-flex items-center gap-1.5 cursor-pointer"
+          className="px-3 py-1.5 rounded-lg bg-white border border-[#E5E3DC] hover:bg-[#F7F6F2] text-xs font-medium text-[#6E6C66] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           Refresh
@@ -138,30 +157,30 @@ export default function FollowUpsView({
 
       {/* Reminders List */}
       {loading ? (
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-10 text-center text-xs text-slate-500">
+        <div className="swiss-card rounded-xl p-10 text-center text-xs text-[#6E6C66]">
           Loading follow-up reminders...
         </div>
       ) : visible.length === 0 ? (
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-12 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
-            <CheckCircle2 className="w-6 h-6" />
+        <div className="swiss-card rounded-xl p-12 text-center">
+          <div className="w-11 h-11 rounded-lg bg-[#ECF5EE] border border-[#C7DEC9] text-[#166534] flex items-center justify-center mx-auto mb-3">
+            <CheckCircle2 className="w-5 h-5" />
           </div>
-          <p className="text-sm font-semibold text-slate-900">All caught up!</p>
-          <p className="text-xs text-slate-500 mt-1">
-            Open any student dossier and switch to "Notes &amp; Follow-ups" to schedule a new reminder.
+          <p className="text-sm font-bold text-[#141413]">All caught up</p>
+          <p className="text-xs text-[#6E6C66] mt-1">
+            Open any student dossier and switch to &ldquo;Notes &amp; Follow-ups&rdquo; to schedule a reminder.
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {visible.map((item) => (
             <div
               key={item.id}
-              className={`pii-protected bg-white border rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all ${
+              className={`pii-protected swiss-card rounded-xl p-4 transition-colors ${
                 item.completed
-                  ? 'border-slate-200/70 opacity-70'
+                  ? 'opacity-70 bg-[#FAF9F6]'
                   : item.isOverdue
-                    ? 'border-rose-200 bg-rose-50/15'
-                    : 'border-slate-200/80 hover:border-slate-300'
+                    ? 'border-[#FECACA] bg-[#FEF2F2]/25'
+                    : ''
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -169,31 +188,31 @@ export default function FollowUpsView({
                   <button
                     type="button"
                     onClick={() => handleToggle(item)}
-                    className={`mt-1 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                    className={`mt-1 w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                       item.completed
-                        ? 'bg-emerald-600 border-emerald-600 text-white'
-                        : 'border-slate-300 bg-white hover:border-blue-500 text-transparent'
+                        ? 'bg-[#166534] border-[#166534] text-white'
+                        : 'border-[#C9C6BC] bg-white hover:border-[#166534] text-transparent'
                     }`}
                   >
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-3 h-3" />
                   </button>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3
-                        className={`text-sm font-semibold ${
-                          item.completed ? 'line-through text-slate-500' : 'text-slate-950'
+                        className={`text-sm font-bold ${
+                          item.completed ? 'line-through text-[#6E6C66]' : 'text-[#141413]'
                         }`}
                       >
                         {item.followUpLabel || 'Scheduled follow-up'}
                       </h3>
                       <span
-                        className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                        className={`inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-full border ${
                           item.completed
-                            ? 'bg-emerald-50 text-emerald-700'
+                            ? 'bg-[#ECF5EE] text-[#14532D] border-[#C7DEC9]'
                             : item.isOverdue
-                              ? 'bg-rose-100 text-rose-700'
-                              : 'bg-blue-50 text-blue-700'
+                              ? 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]'
+                              : 'bg-[#F4F3EE] text-[#141413] border-[#E5E3DC]'
                         }`}
                       >
                         {item.isOverdue && !item.completed ? (
@@ -205,27 +224,27 @@ export default function FollowUpsView({
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    <p className="text-xs text-[#6E6C66] mt-1.5 leading-relaxed">
                       {renderHighlightedRedactions(item.redactedNote)}
                     </p>
 
                     {item.lead && (
                       <div className="mt-3 flex flex-wrap items-center gap-2.5 text-xs">
-                        <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200/70 rounded-full pl-1 pr-2.5 py-0.5">
-                          <span className="w-5 h-5 rounded-full bg-slate-800 text-white text-[10px] font-bold flex items-center justify-center">
+                        <div className="inline-flex items-center gap-2 bg-[#F7F6F2] border border-[#E5E3DC] rounded-md pl-1.5 pr-2.5 py-0.5">
+                          <span className="w-5 h-5 rounded bg-white border border-[#E5E3DC] text-[#141413] text-[10px] font-bold flex items-center justify-center">
                             {getInitials(item.lead.fullName)}
                           </span>
-                          <span className="font-semibold text-slate-800">{item.lead.fullName}</span>
-                          <span className="font-mono text-[11px] text-slate-500">{item.lead.maskedPhone}</span>
+                          <span className="font-semibold text-[#141413]">{item.lead.fullName}</span>
+                          <span className="font-mono text-[11px] text-[#6E6C66]">{item.lead.maskedPhone}</span>
                         </div>
                         <span
                           className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
-                            STAGE_STYLES[item.lead.stage] || 'bg-slate-100 text-slate-700 border-slate-200'
+                            STAGE_STYLES[item.lead.stage] || 'bg-[#F4F3EE] text-[#141413] border-[#E5E3DC]'
                           }`}
                         >
                           {item.lead.stage}
                         </span>
-                        <span className="text-[11px] text-slate-400 inline-flex items-center gap-1">
+                        <span className="text-[11px] font-mono text-[#6E6C66] inline-flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {formatIstDateTime(item.followUpAt)}
                         </span>
@@ -234,13 +253,12 @@ export default function FollowUpsView({
                   </div>
                 </div>
 
-                {/* Quick Actions */}
                 {item.lead && (
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => onTriggerProxy(item.lead, 'CALL')}
-                      className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-md bg-[#166534] hover:bg-[#14532D] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Phone className="w-3 h-3" />
                       Call
@@ -248,16 +266,16 @@ export default function FollowUpsView({
                     <button
                       type="button"
                       onClick={() => onTriggerProxy(item.lead, 'WHATSAPP')}
-                      className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-md bg-white hover:bg-[#F7F6F2] border border-[#E5E3DC] text-[#141413] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
-                      <MessageSquare className="w-3 h-3" />
+                      <MessageSquare className="w-3 h-3 text-[#166534]" />
                       WA
                     </button>
                     {onOpenLead && (
                       <button
                         type="button"
                         onClick={() => onOpenLead(item.lead.id)}
-                        className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-md bg-white hover:bg-[#F7F6F2] border border-[#E5E3DC] text-[#141413] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                       >
                         Open
                         <ArrowUpRight className="w-3 h-3" />

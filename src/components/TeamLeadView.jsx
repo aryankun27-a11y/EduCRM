@@ -45,7 +45,6 @@ export default function TeamLeadView({
   const [counsellorFilter, setCounsellorFilter] = useState('');
   const [allocating, setAllocating] = useState(false);
 
-  // Lead Capture Modal
   const [captureOpen, setCaptureOpen] = useState(false);
   const [captureForm, setCaptureForm] = useState({
     fullName: '',
@@ -65,7 +64,6 @@ export default function TeamLeadView({
   });
   const [capturing, setCapturing] = useState(false);
 
-  // Selected Dossier Inspector
   const [inspectDetail, setInspectDetail] = useState(null);
   const [inspectLoading, setInspectLoading] = useState(false);
 
@@ -231,40 +229,44 @@ export default function TeamLeadView({
   const counsellors = overview?.counsellors || [];
 
   return (
-    <div className="space-y-5">
-      {/* Workload & Allocation Cards (shown on both Workload tab and compactly on Queue tab) */}
+    <div className="space-y-4">
+      {/* Intake Queue Control + Counsellor Workload Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
-        <div className="bg-[#0C111D] text-white rounded-2xl p-4 shadow-md border border-white/10 flex flex-col justify-between">
+        <div className="rounded-xl swiss-vault p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-300">Intake Queue</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
-              Next RR: {overview?.nextRoundRobinCounsellor?.employee_code || '—'}
+            <span className="text-xs font-bold text-[#141413]">Intake Queue</span>
+            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white text-[#14532D] border border-[#C7DEC9]">
+              Next: {overview?.nextRoundRobinCounsellor?.employee_code || '—'}
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-6">
             <div>
-              <div className="text-2xl font-extrabold text-amber-300">{overview?.unassignedCount ?? '—'}</div>
-              <div className="text-[11px] text-slate-400">Unassigned</div>
+              <div className="text-2xl font-extrabold font-mono text-[#141413]">
+                {overview?.unassignedCount ?? '—'}
+              </div>
+              <div className="text-[11px] text-[#6E6C66]">Unassigned</div>
             </div>
             <div>
-              <div className="text-2xl font-extrabold text-rose-400">{overview?.totalSlaBreaches ?? '—'}</div>
-              <div className="text-[11px] text-slate-400">SLA Breaches</div>
+              <div className="text-2xl font-extrabold font-mono text-[#B91C1C]">
+                {overview?.totalSlaBreaches ?? '—'}
+              </div>
+              <div className="text-[11px] text-[#6E6C66]">SLA Breaches</div>
             </div>
           </div>
-          <div className="mt-3 pt-3 border-t border-white/10 flex items-center gap-2">
+          <div className="mt-3 pt-3 border-t border-[#D2E0D6] flex items-center gap-2">
             <button
               type="button"
               disabled={allocating || (overview?.unassignedCount || 0) === 0}
               onClick={handleRunRoundRobin}
-              className="flex-1 py-1.5 px-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:opacity-40 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 py-1.5 px-2.5 rounded-md bg-[#166534] hover:bg-[#14532D] disabled:opacity-40 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Shuffle className="w-3.5 h-3.5" />
-              {allocating ? 'Assigning...' : 'Auto-Assign'}
+              {allocating ? 'Assigning...' : 'Round-Robin'}
             </button>
             <button
               type="button"
               onClick={() => setCaptureOpen(true)}
-              className="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+              className="py-1.5 px-2.5 rounded-md bg-white hover:bg-[#F7F6F2] border border-[#D2E0D6] text-[#141413] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               New
@@ -275,57 +277,57 @@ export default function TeamLeadView({
         {counsellors.map((c) => (
           <div
             key={c.id}
-            className={`crm-card rounded-2xl p-4 ${
-              c.isNextRoundRobin ? 'border-teal-500 ring-2 ring-teal-600/15' : ''
+            className={`swiss-card rounded-xl p-4 ${
+              c.isNextRoundRobin ? 'border-[#166534]' : ''
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-[#F2F0EA] text-[#0C111D] text-xs font-bold flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-md bg-[#F4F3EE] border border-[#E5E3DC] text-[#141413] text-xs font-bold flex items-center justify-center shrink-0">
                   {getInitials(c.name)}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-[#0C111D] truncate">{c.name}</div>
-                  <div className="text-[11px] text-stone-400 truncate">{c.department}</div>
+                  <div className="text-xs font-bold text-[#141413] truncate">{c.name}</div>
+                  <div className="text-[11px] text-[#6E6C66] truncate">{c.department}</div>
                 </div>
               </div>
               {c.isNextRoundRobin && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80 shrink-0">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#ECF5EE] text-[#14532D] border border-[#C7DEC9] shrink-0">
                   Next
                 </span>
               )}
             </div>
-            <div className="mt-3.5 grid grid-cols-3 gap-2 text-center bg-[#FAF9F6] rounded-xl p-2 border border-[#ECEAE4]">
+            <div className="mt-3.5 grid grid-cols-3 gap-2 text-center bg-[#F7F6F2] rounded-lg p-2 border border-[#E5E3DC]">
               <div>
-                <div className="text-sm font-extrabold text-[#0C111D]">{c.assignedCount}</div>
-                <div className="text-[10px] text-stone-500">Assigned</div>
+                <div className="text-sm font-extrabold font-mono text-[#141413]">{c.assignedCount}</div>
+                <div className="text-[10px] text-[#6E6C66]">Assigned</div>
               </div>
               <div>
-                <div className={`text-sm font-extrabold ${c.slaBreachedCount > 0 ? 'text-rose-600' : 'text-emerald-700'}`}>
+                <div className={`text-sm font-extrabold font-mono ${c.slaBreachedCount > 0 ? 'text-[#B91C1C]' : 'text-[#14532D]'}`}>
                   {c.slaBreachedCount}
                 </div>
-                <div className="text-[10px] text-stone-500">SLA Due</div>
+                <div className="text-[10px] text-[#6E6C66]">SLA Due</div>
               </div>
               <div>
-                <div className="text-sm font-extrabold text-emerald-700">{c.enrolledCount}</div>
-                <div className="text-[10px] text-stone-500">Enrolled</div>
+                <div className="text-sm font-extrabold font-mono text-[#14532D]">{c.enrolledCount}</div>
+                <div className="text-[10px] text-[#6E6C66]">Enrolled</div>
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Queue Table */}
-      <div className="crm-card rounded-2xl overflow-hidden">
-        <div className="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+      {/* Campus Queue Table */}
+      <div className="swiss-card rounded-xl overflow-hidden">
+        <div className="px-4 py-3.5 border-b border-[#E5E3DC] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setQueueFilter('ALL')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 queueFilter === 'ALL'
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-600 border-slate-200'
+                  ? 'bg-[#166534] text-white border-[#166534]'
+                  : 'bg-white text-[#6E6C66] border-[#E5E3DC]'
               }`}
             >
               All Leads ({overview?.totalLeads ?? leads.length})
@@ -333,10 +335,10 @@ export default function TeamLeadView({
             <button
               type="button"
               onClick={() => setQueueFilter('UNASSIGNED')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 queueFilter === 'UNASSIGNED'
-                  ? 'bg-amber-600 text-white border-amber-600'
-                  : 'bg-white text-amber-700 border-amber-200'
+                  ? 'bg-[#166534] text-white border-[#166534]'
+                  : 'bg-white text-[#141413] border-[#E5E3DC]'
               }`}
             >
               Unassigned ({overview?.unassignedCount ?? 0})
@@ -344,10 +346,10 @@ export default function TeamLeadView({
             <button
               type="button"
               onClick={() => setQueueFilter('SLA_BREACH')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold border inline-flex items-center gap-1 transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 queueFilter === 'SLA_BREACH'
-                  ? 'bg-rose-600 text-white border-rose-600'
-                  : 'bg-white text-rose-700 border-rose-200'
+                  ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
+                  : 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]'
               }`}
             >
               <AlertTriangle className="w-3.5 h-3.5" />
@@ -360,7 +362,7 @@ export default function TeamLeadView({
               <select
                 value={counsellorFilter}
                 onChange={(e) => setCounsellorFilter(e.target.value)}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700"
+                className="rounded-lg border border-[#E5E3DC] bg-white px-3 py-1.5 text-xs text-[#141413]"
               >
                 <option value="">All Counsellors</option>
                 {counsellors.map((c) => (
@@ -373,7 +375,7 @@ export default function TeamLeadView({
             <button
               type="button"
               onClick={loadAll}
-              className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-500 cursor-pointer"
+              className="p-2 rounded-lg border border-[#E5E3DC] bg-white hover:bg-[#F7F6F2] text-[#6E6C66] cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             </button>
@@ -389,7 +391,7 @@ export default function TeamLeadView({
         >
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold text-slate-400">
+              <tr className="border-b border-[#E5E3DC] bg-[#FAF9F6] text-[11px] font-semibold text-[#6E6C66]">
                 <th className="py-3 px-4">Student &amp; Program</th>
                 <th className="py-3 px-4">Masked Contact</th>
                 <th className="py-3 px-4">Stage</th>
@@ -398,16 +400,16 @@ export default function TeamLeadView({
                 <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-[#ECEAE4] text-xs">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-slate-400">
+                  <td colSpan={6} className="py-10 text-center text-[#6E6C66]">
                     Loading campus queue...
                   </td>
                 </tr>
               ) : leads.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-slate-400">
+                  <td colSpan={6} className="py-10 text-center text-[#6E6C66]">
                     No students in this view.
                   </td>
                 </tr>
@@ -415,55 +417,55 @@ export default function TeamLeadView({
                 leads.map((lead) => (
                   <tr
                     key={lead.id}
-                    className={`hover:bg-slate-50/80 transition-colors ${lead.sla?.breached ? 'bg-rose-50/20' : ''}`}
+                    className={`hover:bg-[#FAF9F6] transition-colors ${lead.sla?.breached ? 'bg-[#FEF2F2]/25' : ''}`}
                   >
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-md bg-[#F4F3EE] border border-[#E5E3DC] text-[#141413] text-[11px] font-bold flex items-center justify-center shrink-0">
                           {getInitials(lead.fullName)}
                         </div>
                         <div>
-                          <div className="font-semibold text-slate-950">{lead.fullName}</div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="font-bold text-[#141413]">{lead.fullName}</div>
+                          <div className="text-[11px] text-[#6E6C66]">
                             {lead.programInterest} • {lead.city}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-4 font-mono text-[11px] text-slate-700">
+                    <td className="py-3 px-4 font-mono text-[11px] text-[#141413]">
                       <div>{lead.maskedPhone}</div>
-                      <div className="text-slate-400">{lead.maskedEmail}</div>
+                      <div className="text-[#6E6C66]">{lead.maskedEmail}</div>
                     </td>
                     <td className="py-3 px-4">
                       <span
                         className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
-                          STAGE_STYLES[lead.stage] || 'bg-slate-100 text-slate-700 border-slate-200'
+                          STAGE_STYLES[lead.stage] || 'bg-[#F4F3EE] text-[#141413] border-[#E5E3DC]'
                         }`}
                       >
                         {lead.stage}
                       </span>
-                      <div className="text-[10px] text-slate-400 mt-1">
+                      <div className="text-[10px] text-[#6E6C66] mt-1">
                         {formatRelativeHours(lead.lastInteractionAt)}
                       </div>
                     </td>
                     <td className="py-3 px-4">
                       {lead.sla?.breached ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                        <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA]">
                           <AlertTriangle className="w-3 h-3" />
                           {lead.sla.type === 'FIRST_RESPONSE_BREACH' ? '> 4h First Resp' : '> 48h Follow-up'}
                         </span>
                       ) : (
-                        <span className="text-[11px] font-medium text-emerald-600">Healthy</span>
+                        <span className="text-[11px] font-semibold text-[#14532D]">Healthy</span>
                       )}
                     </td>
                     <td className="py-3 px-4">
                       <select
                         value={lead.assignedCounsellorId || ''}
                         onChange={(e) => handleReassign(lead.id, e.target.value)}
-                        className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+                        className={`rounded-md border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
                           !lead.assignedCounsellorId
-                            ? 'border-amber-300 bg-amber-50 text-amber-800'
-                            : 'border-slate-200 bg-white text-slate-700'
+                            ? 'border-[#166534] bg-[#F2F6F3] text-[#14532D] font-semibold'
+                            : 'border-[#E5E3DC] bg-white text-[#141413]'
                         }`}
                       >
                         <option value="" disabled>
@@ -480,7 +482,7 @@ export default function TeamLeadView({
                       <button
                         type="button"
                         onClick={() => openInspect(lead.id)}
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-md border border-[#E5E3DC] bg-white hover:bg-[#166534] hover:border-[#166534] text-[#141413] hover:text-white text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         Dossier
@@ -498,11 +500,11 @@ export default function TeamLeadView({
       {(inspectDetail || inspectLoading) && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Selected Student Dossier</span>
+            <span className="text-xs font-semibold text-[#6E6C66]">Selected Student Dossier</span>
             <button
               type="button"
               onClick={() => setInspectDetail(null)}
-              className="text-xs font-medium text-slate-500 hover:text-slate-900 inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#6E6C66] hover:text-[#141413] inline-flex items-center gap-1 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" /> Close
             </button>
@@ -524,24 +526,24 @@ export default function TeamLeadView({
 
       {/* Lead Capture Modal */}
       {captureOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-[1px] flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl">
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-[#141413]/30 flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E5E3DC] rounded-xl w-full max-w-xl overflow-hidden shadow-xl">
+            <div className="px-6 py-4 border-b border-[#E5E3DC] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#ECF5EE] border border-[#D2E0D6] text-[#166534] flex items-center justify-center">
                   <UserPlus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-950">Add Prospective Student</h3>
-                  <p className="text-[11px] text-slate-500">
-                    Contact details are stored server-side and immediately masked on display.
+                  <h3 className="text-sm font-bold text-[#141413]">Add Prospective Student</h3>
+                  <p className="text-[11px] text-[#6E6C66]">
+                    Contacts are stored server-side and immediately masked on display.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setCaptureOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-lg text-[#6E6C66] hover:text-[#141413] hover:bg-[#F4F3EE] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -550,42 +552,42 @@ export default function TeamLeadView({
             <form onSubmit={handleCaptureSubmit} className="p-6 space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Student Full Name *</label>
+                  <label className="block font-semibold text-[#141413] mb-1">Student Full Name *</label>
                   <input
                     required
                     value={captureForm.fullName}
                     onChange={(e) => setCaptureForm({ ...captureForm, fullName: e.target.value })}
                     placeholder="e.g., Vedant Deshmukh"
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:border-blue-600"
+                    className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2 focus:outline-none focus:border-[#166534]"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Mobile Number (Server-Only) *</label>
+                  <label className="block font-semibold text-[#141413] mb-1">Mobile Number (Server-Only) *</label>
                   <input
                     required
                     value={captureForm.phoneRaw}
                     onChange={(e) => setCaptureForm({ ...captureForm, phoneRaw: e.target.value })}
                     placeholder="+91 98450 12345"
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 font-mono focus:outline-none focus:border-blue-600"
+                    className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2 font-mono focus:outline-none focus:border-[#166534]"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Email Address (Server-Only) *</label>
+                  <label className="block font-semibold text-[#141413] mb-1">Email Address (Server-Only) *</label>
                   <input
                     required
                     type="email"
                     value={captureForm.emailRaw}
                     onChange={(e) => setCaptureForm({ ...captureForm, emailRaw: e.target.value })}
                     placeholder="student@gmail.com"
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 font-mono focus:outline-none focus:border-blue-600"
+                    className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2 font-mono focus:outline-none focus:border-[#166534]"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Program Interest *</label>
+                  <label className="block font-semibold text-[#141413] mb-1">Program Interest *</label>
                   <select
                     value={captureForm.programInterest}
                     onChange={(e) => setCaptureForm({ ...captureForm, programInterest: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 bg-white"
+                    className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2 bg-white"
                   >
                     {INDIAN_PROGRAMS.map((p) => (
                       <option key={p} value={p}>
@@ -595,37 +597,37 @@ export default function TeamLeadView({
                   </select>
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">City *</label>
+                  <label className="block font-semibold text-[#141413] mb-1">City *</label>
                   <input
                     required
                     value={captureForm.city}
                     onChange={(e) => setCaptureForm({ ...captureForm, city: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                    className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">State *</label>
+                  <label className="block font-semibold text-[#141413] mb-1">State *</label>
                   <input
                     required
                     value={captureForm.state}
                     onChange={(e) => setCaptureForm({ ...captureForm, state: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                    className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Entrance Exam / Score</label>
+                  <label className="block font-semibold text-[#141413] mb-1">Entrance Exam / Score</label>
                   <input
                     value={captureForm.entranceExam}
                     onChange={(e) => setCaptureForm({ ...captureForm, entranceExam: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                    className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Lead Source</label>
+                  <label className="block font-semibold text-[#141413] mb-1">Lead Source</label>
                   <select
                     value={captureForm.source}
                     onChange={(e) => setCaptureForm({ ...captureForm, source: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 bg-white"
+                    className="w-full rounded-lg border border-[#E5E3DC] px-3 py-2 bg-white"
                   >
                     <option value="Campus Walk-in">Campus Walk-in</option>
                     <option value="Website Inquiry">Website Inquiry</option>
@@ -637,19 +639,19 @@ export default function TeamLeadView({
                 </div>
               </div>
 
-              <label className="flex items-center gap-2 text-slate-700 font-medium cursor-pointer">
+              <label className="flex items-center gap-2 text-[#141413] font-medium cursor-pointer">
                 <input
                   type="checkbox"
                   checked={captureForm.autoAssignRoundRobin}
                   onChange={(e) =>
                     setCaptureForm({ ...captureForm, autoAssignRoundRobin: e.target.checked })
                   }
-                  className="accent-blue-600 rounded"
+                  className="accent-[#166534] rounded"
                 />
                 Auto-assign immediately using Round-Robin
               </label>
 
-              <label className="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3.5 flex items-start gap-2.5 cursor-pointer">
+              <label className="swiss-vault rounded-lg p-3.5 flex items-start gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   required
@@ -657,31 +659,31 @@ export default function TeamLeadView({
                   onChange={(e) =>
                     setCaptureForm({ ...captureForm, dpdpConsentGranted: e.target.checked })
                   }
-                  className="accent-emerald-600 mt-0.5"
+                  className="accent-[#166534] mt-0.5"
                 />
-                <span className="text-emerald-950">
+                <span className="text-[#14532D]">
                   <strong className="inline-flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#166534]" />
                     DPDP Act Section 6 Consent Confirmed *
                   </strong>
-                  <span className="block text-[11px] text-emerald-800/90 mt-0.5">
+                  <span className="block text-[11px] text-[#6E6C66] mt-0.5">
                     Applicant / guardian provided verifiable consent strictly for 2027-28 admissions counselling.
                   </span>
                 </span>
               </label>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E3DC]">
                 <button
                   type="button"
                   onClick={() => setCaptureOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#E5E3DC] text-[#6E6C66] font-semibold hover:bg-[#F7F6F2] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={capturing}
-                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#166534] hover:bg-[#14532D] text-white font-semibold cursor-pointer"
                 >
                   {capturing ? 'Saving...' : 'Save Student Lead'}
                 </button>

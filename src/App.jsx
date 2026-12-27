@@ -392,10 +392,10 @@ export default function App() {
   // 1. Checking existing session
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F7F6F2] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-7 h-7 border-2 border-slate-200 border-t-slate-900 rounded-full animate-spin mx-auto" />
-          <p className="text-xs text-slate-500 mt-3">Verifying EduCRM campus session...</p>
+          <div className="w-6 h-6 border-2 border-[#E5E3DC] border-t-[#166534] rounded-full animate-spin mx-auto" />
+          <p className="text-xs text-[#6E6C66] mt-3">Verifying EduCRM workstation session...</p>
         </div>
       </div>
     );
@@ -442,7 +442,7 @@ export default function App() {
           setActiveTab('queue');
           setCaptureModalTrigger((n) => n + 1);
         }}
-        className="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+        className="px-3 py-1.5 rounded-lg bg-[#166534] hover:bg-[#14532D] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
       >
         <UserPlus className="w-3.5 h-3.5" />
         <span className="hidden sm:inline">Add Student</span>
@@ -451,15 +451,15 @@ export default function App() {
       <button
         type="button"
         onClick={() => handleOpenSimulateDrawer('')}
-        className="px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 text-stone-700 hover:text-teal-800 border border-[#E2DFD7] hover:border-teal-300 text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+        className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#F2F6F3] text-[#141413] border border-[#E5E3DC] hover:border-[#C7DEC9] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
       >
-        <Radio className="w-3.5 h-3.5 text-teal-600" />
+        <Radio className="w-3.5 h-3.5 text-[#166534]" />
         <span className="hidden sm:inline">Simulate Event</span>
       </button>
     );
 
   return (
-    <div className="min-h-screen bg-[#F6F5F1] text-[#0C111D] flex relative">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#141413] flex relative">
       {/* Subtle Repeating Security Watermark */}
       <SecurityWatermark
         user={activeUser}
@@ -542,30 +542,30 @@ export default function App() {
         </main>
       </div>
 
-      {/* Clean Floating Toast */}
+      {/* Clean Swiss Toast */}
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 max-w-md w-[calc(100%-2.5rem)]">
           <div
-            className={`rounded-2xl border shadow-lg px-4 py-3 flex items-start justify-between gap-3 text-xs backdrop-blur-md ${
+            className={`rounded-xl border shadow-lg px-4 py-3 flex items-start justify-between gap-3 text-xs ${
               toast.type === 'security' || toast.type === 'error'
-                ? 'bg-rose-950/95 border-rose-800 text-white'
+                ? 'bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]'
                 : toast.type === 'success'
-                  ? 'bg-slate-900/95 border-slate-700 text-white'
-                  : 'bg-white/95 border-slate-200 text-slate-900'
+                  ? 'bg-[#F2F6F3] border-[#C7DEC9] text-[#14532D]'
+                  : 'bg-white border-[#E5E3DC] text-[#141413]'
             }`}
           >
             <div className="flex items-start gap-2.5">
               {toast.type === 'security' || toast.type === 'error' ? (
-                <ShieldAlert className="w-4 h-4 text-rose-400 mt-0.5 shrink-0" />
+                <ShieldAlert className="w-4 h-4 text-[#B91C1C] mt-0.5 shrink-0" />
               ) : toast.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#166534] mt-0.5 shrink-0" />
               ) : (
-                <Info className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
+                <Info className="w-4 h-4 text-[#166534] mt-0.5 shrink-0" />
               )}
               <div>
                 <div className="font-semibold">{toast.message}</div>
                 {toast.detail && (
-                  <div className="mt-0.5 text-[11px] opacity-80">{toast.detail}</div>
+                  <div className="mt-0.5 text-[11px] opacity-85">{toast.detail}</div>
                 )}
               </div>
             </div>

@@ -28,7 +28,7 @@ export default function SecurityWatermark({ user, ip, deviceToken }) {
 
     const svg = `
       <svg xmlns="http://www.w3.org/2000/svg" width="440" height="240" viewBox="0 0 440 240">
-        <g transform="translate(220 120) rotate(-20) translate(-220 -120)" fill="#0f172a" fill-opacity="0.036" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">
+        <g transform="translate(220 120) rotate(-20) translate(-220 -120)" fill="#141413" fill-opacity="0.036" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">
           <text x="24" y="102" letter-spacing="0.8">${line1}</text>
           <text x="24" y="120" letter-spacing="0.4">${line2}</text>
           <text x="24" y="136" font-size="8.5" letter-spacing="1.1">EDUCRM ZERO-LEAK • DPDP PROTECTED</text>

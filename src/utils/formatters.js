@@ -92,39 +92,41 @@ export const ROLE_LABELS = {
   MANAGER: 'Admissions Director',
 };
 
+// Strict Swiss Alpine Paper color discipline — neutral warm stone + graduated Alpine Pine ONLY
 export const STAGE_STYLES = {
-  New: 'bg-stone-100 text-stone-700 border-stone-200/90',
-  Contacted: 'bg-teal-50 text-teal-800 border-teal-200/90',
-  'Campus Visit': 'bg-amber-50 text-amber-800 border-amber-200/90',
-  Offered: 'bg-indigo-50 text-indigo-800 border-indigo-200/90',
-  Enrolled: 'bg-emerald-50 text-emerald-800 border-emerald-200/90',
+  New: 'bg-[#F4F3EE] text-[#44423E] border-[#E5E3DC]',
+  Contacted: 'bg-[#F4F3EE] text-[#141413] border-[#DDDAD0]',
+  'Campus Visit': 'bg-[#F2F6F3] text-[#14532D] border-[#D2E0D6]',
+  Offered: 'bg-[#E6F1E9] text-[#14532D] border-[#C2D9C8]',
+  Enrolled: 'bg-[#166534] text-white border-[#166534]',
 };
 
+// Graduated Alpine Pine tonal shades for charts & pipeline bars
 export const STAGE_BAR_COLORS = {
-  New: '#78716C',
-  Contacted: '#0F766E',
-  'Campus Visit': '#D97706',
-  Offered: '#4338CA',
-  Enrolled: '#059669',
+  New: '#82C299',
+  Contacted: '#52A872',
+  'Campus Visit': '#2E8F52',
+  Offered: '#1E7A40',
+  Enrolled: '#166534',
 };
 
 export const PRIORITY_STYLES = {
   HIGH: {
-    stripe: 'bg-rose-500',
-    badge: 'bg-rose-50 text-rose-700 border-rose-200/90',
-    dot: 'bg-rose-500',
+    stripe: 'bg-[#166534]',
+    badge: 'bg-[#F2F6F3] text-[#14532D] border-[#C7DEC9]',
+    dot: 'bg-[#166534]',
     label: 'High',
   },
   MEDIUM: {
-    stripe: 'bg-amber-500',
-    badge: 'bg-amber-50 text-amber-800 border-amber-200/90',
-    dot: 'bg-amber-500',
+    stripe: 'bg-[#B8B4A8]',
+    badge: 'bg-[#F4F3EE] text-[#57544E] border-[#E5E3DC]',
+    dot: 'bg-[#8C887E]',
     label: 'Medium',
   },
   LOW: {
-    stripe: 'bg-stone-300',
-    badge: 'bg-stone-100 text-stone-600 border-stone-200',
-    dot: 'bg-stone-400',
+    stripe: 'bg-[#E5E3DC]',
+    badge: 'bg-[#FAF9F6] text-[#6E6C66] border-[#E5E3DC]',
+    dot: 'bg-[#C9C6BC]',
     label: 'Low',
   },
 };
@@ -139,15 +141,16 @@ export const CHANNEL_LABELS = {
   WALK_IN: 'Walk-in',
 };
 
+// Strictly disciplined Swiss intent badges (only DROP_OFF_RISK uses muted crimson)
 export const INTENT_STYLES = {
-  OFFER_ACCEPTANCE: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-  SCHOLARSHIP_INQUIRY: 'bg-blue-50 text-blue-700 border-blue-200/80',
-  CAMPUS_VISIT_REQUEST: 'bg-amber-50 text-amber-700 border-amber-200/80',
-  FEE_STRUCTURE_QUERY: 'bg-slate-100 text-slate-700 border-slate-200/80',
-  DOCUMENT_SUBMISSION: 'bg-teal-50 text-teal-700 border-teal-200/80',
-  PARENT_CONSULTATION: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
-  DROP_OFF_RISK: 'bg-rose-50 text-rose-700 border-rose-200/80',
-  CALLBACK_REQUESTED: 'bg-orange-50 text-orange-700 border-orange-200/80',
-  HIGH_INTENT_ENROLLMENT: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-  GENERAL_INQUIRY: 'bg-slate-100 text-slate-600 border-slate-200/80',
+  OFFER_ACCEPTANCE: 'bg-[#ECF5EE] text-[#14532D] border-[#C7DEC9]',
+  SCHOLARSHIP_INQUIRY: 'bg-[#F4F3EE] text-[#141413] border-[#E5E3DC]',
+  CAMPUS_VISIT_REQUEST: 'bg-[#ECF5EE] text-[#14532D] border-[#C7DEC9]',
+  FEE_STRUCTURE_QUERY: 'bg-[#F4F3EE] text-[#44423E] border-[#E5E3DC]',
+  DOCUMENT_SUBMISSION: 'bg-[#F4F3EE] text-[#141413] border-[#E5E3DC]',
+  PARENT_CONSULTATION: 'bg-[#F4F3EE] text-[#44423E] border-[#E5E3DC]',
+  DROP_OFF_RISK: 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]',
+  CALLBACK_REQUESTED: 'bg-[#F4F3EE] text-[#141413] border-[#DDDAD0]',
+  HIGH_INTENT_ENROLLMENT: 'bg-[#ECF5EE] text-[#14532D] border-[#C7DEC9]',
+  GENERAL_INQUIRY: 'bg-[#F4F3EE] text-[#6E6C66] border-[#E5E3DC]',
 };

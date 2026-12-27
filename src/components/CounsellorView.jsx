@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   MapPin,
   ArrowRight,
-  Flame,
 } from 'lucide-react';
 import {
   PRIORITY_STYLES,
@@ -116,7 +115,7 @@ export default function CounsellorView({
   const handleStageChange = async (leadId, nextStage) => {
     try {
       await api.updateLeadStage(leadId, nextStage);
-      onNotify('success', `Moved ${leadId} → ${nextStage}`);
+      onNotify('success', `Moved ${leadId} to ${nextStage}.`);
       await Promise.all([loadLeads(), loadDetail(leadId)]);
     } catch (err) {
       if (err.name === 'PerimeterBlockedError') onPerimeterBlocked(err.payload);
@@ -175,59 +174,74 @@ export default function CounsellorView({
 
   return (
     <div className="space-y-4">
-      {/* Compact Executive KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="crm-card rounded-2xl px-4 py-3.5 flex items-center justify-between">
-          <div>
-            <div className="text-[11px] font-medium text-stone-500">My Pipeline</div>
-            <div className="text-2xl font-extrabold text-[#0C111D] mt-0.5">{leads.length}</div>
+      {/* Unified Swiss 4-Column KPI Ledger */}
+      <div className="swiss-card rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E5E3DC] overflow-hidden">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between">
+            <span className="text-2xl font-extrabold font-mono tracking-tight text-[#141413]">
+              {leads.length}
+            </span>
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F4F3EE] text-[#6E6C66] border border-[#E5E3DC]">
+              {highPriorityCount} High
+            </span>
           </div>
-          <span className="text-[10px] font-mono px-2 py-1 rounded-lg bg-[#F6F5F1] text-stone-600 border border-[#E7E5DF]">
-            {highPriorityCount} high
-          </span>
+          <div className="text-xs text-[#6E6C66] mt-1.5">Assigned Pipeline</div>
         </div>
 
         <button
           type="button"
           onClick={() => setQuickFilter(quickFilter === 'SLA' ? 'ALL' : 'SLA')}
-          className={`crm-card rounded-2xl px-4 py-3.5 flex items-center justify-between text-left transition-all cursor-pointer ${
-            quickFilter === 'SLA' ? 'ring-2 ring-rose-500/30 border-rose-300' : ''
+          className={`px-5 py-4 text-left transition-colors cursor-pointer ${
+            quickFilter === 'SLA' ? 'bg-[#FEF2F2]/60' : 'hover:bg-[#FAF9F6]'
           }`}
         >
-          <div>
-            <div className="text-[11px] font-medium text-stone-500">SLA Action Needed</div>
-            <div className={`text-2xl font-extrabold mt-0.5 ${slaBreachedCount > 0 ? 'text-rose-600' : 'text-emerald-700'}`}>
+          <div className="flex items-center justify-between">
+            <span
+              className={`text-2xl font-extrabold font-mono tracking-tight ${
+                slaBreachedCount > 0 ? 'text-[#B91C1C]' : 'text-[#141413]'
+              }`}
+            >
               {slaBreachedCount}
-            </div>
+            </span>
+            <span
+              className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${
+                slaBreachedCount > 0
+                  ? 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]'
+                  : 'bg-[#ECF5EE] text-[#14532D] border-[#C7DEC9]'
+              }`}
+            >
+              {quickFilter === 'SLA' ? 'Filtered' : slaBreachedCount > 0 ? 'Action Due' : 'Healthy'}
+            </span>
           </div>
-          <span className="text-[10px] font-semibold px-2 py-1 rounded-lg bg-rose-50 text-rose-700">
-            {quickFilter === 'SLA' ? 'Filtered' : 'Filter'}
-          </span>
+          <div className="text-xs text-[#6E6C66] mt-1.5">SLA Breaches</div>
         </button>
 
-        <div className="crm-card rounded-2xl px-4 py-3.5 flex items-center justify-between">
-          <div>
-            <div className="text-[11px] font-medium text-stone-500">Campus Visits</div>
-            <div className="text-2xl font-extrabold text-amber-700 mt-0.5">{visitsCount}</div>
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between">
+            <span className="text-2xl font-extrabold font-mono tracking-tight text-[#141413]">
+              {visitsCount}
+            </span>
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F4F3EE] text-[#6E6C66] border border-[#E5E3DC]">
+              On-Campus
+            </span>
           </div>
-          <span className="text-[10px] font-mono px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/70">
-            Active
-          </span>
+          <div className="text-xs text-[#6E6C66] mt-1.5">Active Campus Visits</div>
         </div>
 
-        <div className="crm-card rounded-2xl px-4 py-3.5 flex items-center justify-between">
-          <div>
-            <div className="text-[11px] font-medium text-stone-500">Offered &amp; Enrolled</div>
-            <div className="text-2xl font-extrabold text-emerald-700 mt-0.5">{offeredEnrolledCount}</div>
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between">
+            <span className="text-2xl font-extrabold font-mono tracking-tight text-[#141413]">
+              {offeredEnrolledCount}
+            </span>
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#ECF5EE] text-[#14532D] border border-[#C7DEC9]">
+              100% DPDP
+            </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700">
-            <CheckCircle2 className="w-3 h-3" />
-            DPDP OK
-          </span>
+          <div className="text-xs text-[#6E6C66] mt-1.5">Offered &amp; Enrolled</div>
         </div>
       </div>
 
-      {/* Compact Toolbar: Stage Pills + Priority Toggle + Search */}
+      {/* Disciplined Filter & Search Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
           {activeTab !== 'pipeline' && (
@@ -235,10 +249,10 @@ export default function CounsellorView({
               <button
                 type="button"
                 onClick={() => setStageFilter('')}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   stageFilter === ''
-                    ? 'bg-[#0C111D] text-white border-[#0C111D]'
-                    : 'bg-white text-stone-600 border-[#E2DFD7] hover:border-stone-400'
+                    ? 'bg-[#166534] text-white border-[#166534]'
+                    : 'bg-white text-[#6E6C66] border-[#E5E3DC] hover:text-[#141413]'
                 }`}
               >
                 All ({leads.length})
@@ -248,10 +262,10 @@ export default function CounsellorView({
                   key={stage}
                   type="button"
                   onClick={() => setStageFilter(stage)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                     stageFilter === stage
-                      ? 'bg-[#0C111D] text-white border-[#0C111D] font-semibold'
-                      : 'bg-white text-stone-600 border-[#E2DFD7] hover:border-stone-400'
+                      ? 'bg-[#166534] text-white border-[#166534] font-semibold'
+                      : 'bg-white text-[#6E6C66] border-[#E5E3DC] hover:text-[#141413]'
                   }`}
                 >
                   {stage} {stageCounts[stage] !== undefined ? `(${stageCounts[stage]})` : ''}
@@ -260,12 +274,14 @@ export default function CounsellorView({
             </>
           )}
 
-          <div className="inline-flex rounded-full bg-white border border-[#E2DFD7] p-0.5 ml-0.5">
+          <div className="inline-flex rounded-lg bg-white border border-[#E5E3DC] p-0.5">
             <button
               type="button"
               onClick={() => setQuickFilter('ALL')}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
-                quickFilter === 'ALL' ? 'bg-[#0C111D] text-white' : 'text-stone-500 hover:text-[#0C111D]'
+              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                quickFilter === 'ALL'
+                  ? 'bg-[#F2F6F3] text-[#14532D]'
+                  : 'text-[#6E6C66] hover:text-[#141413]'
               }`}
             >
               All Priority
@@ -273,11 +289,17 @@ export default function CounsellorView({
             <button
               type="button"
               onClick={() => setQuickFilter('HIGH')}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
-                quickFilter === 'HIGH' ? 'bg-rose-600 text-white' : 'text-rose-700 hover:bg-rose-50'
+              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                quickFilter === 'HIGH'
+                  ? 'bg-[#166534] text-white'
+                  : 'text-[#141413] hover:bg-[#F7F6F2]'
               }`}
             >
-              <Flame className="w-3 h-3" />
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  quickFilter === 'HIGH' ? 'bg-white' : 'bg-[#166534]'
+                }`}
+              />
               High ({highPriorityCount})
             </button>
           </div>
@@ -285,34 +307,34 @@ export default function CounsellorView({
 
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#6E6C66] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, city, exam..."
-              className="pl-9 pr-3.5 py-1.5 rounded-xl border border-[#E2DFD7] bg-white text-xs text-[#0C111D] w-52 sm:w-60 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-700"
+              className="pl-9 pr-3.5 py-1.5 rounded-lg border border-[#E5E3DC] bg-white text-xs text-[#141413] placeholder:text-[#A19F99] w-52 sm:w-60 focus:outline-none focus:border-[#166534]"
             />
           </div>
           <button
             type="button"
             onClick={loadLeads}
             title="Refresh"
-            className="p-2 rounded-xl border border-[#E2DFD7] bg-white hover:bg-[#FAF9F6] text-stone-500 cursor-pointer"
+            className="p-2 rounded-lg border border-[#E5E3DC] bg-white hover:bg-[#F7F6F2] text-[#6E6C66] cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
         </div>
       </div>
 
-      {/* === SLEEK INTERACTIVE PIPELINE BOARD === */}
+      {/* === SWISS PIPELINE BOARD === */}
       {activeTab === 'pipeline' ? (
         <div className="space-y-5">
-          <div className="pii-protected grid grid-cols-1 md:grid-cols-5 gap-3.5">
+          <div className="pii-protected grid grid-cols-1 md:grid-cols-5 gap-3">
             {STAGES.map((stage, stageIdx) => {
               const stageLeads = filteredLeads.filter((l) => l.stage === stage);
               const nextStage = stageIdx < STAGES.length - 1 ? STAGES[stageIdx + 1] : null;
-              const stageColor = STAGE_BAR_COLORS[stage] || '#0F766E';
+              const stageColor = STAGE_BAR_COLORS[stage] || '#166534';
               const sharePct =
                 filteredLeads.length > 0
                   ? Math.round((stageLeads.length / filteredLeads.length) * 100)
@@ -321,32 +343,33 @@ export default function CounsellorView({
               return (
                 <div
                   key={stage}
-                  className="bg-[#EFECE5]/75 border border-[#E4E1D9] rounded-2xl flex flex-col overflow-hidden"
+                  className="bg-[#F2F1EC] border border-[#E5E3DC] rounded-xl flex flex-col overflow-hidden"
                 >
-                  {/* Column Accent Top Bar + Progress */}
-                  <div className="h-1 w-full" style={{ backgroundColor: stageColor }} />
-                  <div className="px-3.5 py-3 bg-white/80 border-b border-[#E7E5DF]">
+                  <div className="h-[3px] w-full" style={{ backgroundColor: stageColor }} />
+                  <div className="px-3.5 py-3 bg-white border-b border-[#E5E3DC]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold text-[#0C111D]">{stage}</span>
-                      <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#F6F5F1] text-[#0C111D] border border-[#E7E5DF]">
+                      <span className="text-xs font-bold text-[#141413]">{stage}</span>
+                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F4F3EE] text-[#141413] border border-[#E5E3DC]">
                         {stageLeads.length}
                       </span>
                     </div>
                     <div className="mt-2 flex items-center gap-2">
-                      <div className="flex-1 h-1.5 rounded-full bg-[#ECEAE4] overflow-hidden">
+                      <div className="flex-1 h-1.5 rounded-full bg-[#E5E3DC] overflow-hidden">
                         <div
-                          className="h-full rounded-full transition-all duration-500"
-                          style={{ width: `${Math.max(sharePct, stageLeads.length > 0 ? 12 : 0)}%`, backgroundColor: stageColor }}
+                          className="h-full rounded-full transition-all duration-300"
+                          style={{
+                            width: `${Math.max(sharePct, stageLeads.length > 0 ? 12 : 0)}%`,
+                            backgroundColor: stageColor,
+                          }}
                         />
                       </div>
-                      <span className="text-[10px] font-mono text-stone-400">{sharePct}%</span>
+                      <span className="text-[10px] font-mono text-[#6E6C66]">{sharePct}%</span>
                     </div>
                   </div>
 
-                  {/* Interactive Stage Cards */}
-                  <div className="p-2.5 space-y-2.5 min-h-[280px] flex-1">
+                  <div className="p-2.5 space-y-2 min-h-[280px] flex-1">
                     {stageLeads.length === 0 ? (
-                      <div className="h-24 rounded-xl border border-dashed border-[#D9D5CC] flex items-center justify-center text-[11px] text-stone-400">
+                      <div className="h-24 rounded-lg border border-dashed border-[#D8D5CC] flex items-center justify-center text-[11px] text-[#6E6C66]">
                         Empty stage
                       </div>
                     ) : (
@@ -357,48 +380,43 @@ export default function CounsellorView({
                           <div
                             key={lead.id}
                             onClick={() => setSelectedLeadId(lead.id)}
-                            className={`relative rounded-xl border bg-white p-3 pl-3.5 cursor-pointer transition-all overflow-hidden shadow-[0_1px_2px_rgba(12,17,29,0.04)] ${
+                            className={`relative rounded-lg border bg-white p-3 pl-3.5 cursor-pointer transition-colors overflow-hidden ${
                               isSelected
-                                ? 'border-teal-600 ring-2 ring-teal-600/15'
-                                : 'border-[#E7E5DF] hover:border-stone-300 hover:-translate-y-0.5'
+                                ? 'border-[#166534] bg-[#F2F6F3]/60'
+                                : 'border-[#E5E3DC] hover:border-[#B8B4A8]'
                             }`}
                           >
-                            {/* Left Priority Color Stripe */}
-                            <div className={`absolute left-0 top-0 bottom-0 w-1 ${prio.stripe}`} />
+                            <div className={`absolute left-0 top-0 bottom-0 w-[3px] ${prio.stripe}`} />
 
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
-                                <div className="text-xs font-bold text-[#0C111D] truncate">
+                                <div className="text-xs font-bold text-[#141413] truncate">
                                   {lead.fullName}
                                 </div>
-                                <div className="text-[11px] text-stone-500 truncate mt-0.5">
+                                <div className="text-[11px] text-[#6E6C66] truncate mt-0.5">
                                   {lead.programInterest}
                                 </div>
                               </div>
                               {lead.sla?.breached && (
                                 <span
-                                  className="w-2 h-2 rounded-full bg-rose-500 shrink-0 mt-1 animate-pulse"
+                                  className="w-2 h-2 rounded-full bg-[#B91C1C] shrink-0 mt-1"
                                   title={lead.sla.label}
                                 />
                               )}
                             </div>
 
-                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                              <span className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border ${prio.badge}`}>
-                                {prio.label}
-                              </span>
-                              <span className="text-[10px] text-stone-500 truncate max-w-[125px]">
-                                {lead.entranceExam}
-                              </span>
+                            <div className="mt-2 flex items-center justify-between text-[10.5px] font-mono text-[#6E6C66]">
+                              <span>{lead.maskedPhone}</span>
+                              <span>{prio.label}</span>
                             </div>
 
-                            <div className="mt-2.5 pt-2 border-t border-[#F0EEE8] flex items-center justify-between gap-1.5">
+                            <div className="mt-2.5 pt-2 border-t border-[#ECEAE4] flex items-center justify-between gap-1.5">
                               <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                                 <button
                                   type="button"
                                   onClick={() => onTriggerProxy(lead, 'CALL')}
                                   title="Masked Call"
-                                  className="p-1.5 rounded-lg bg-[#F6F5F1] hover:bg-[#0C111D] text-stone-700 hover:text-white transition-colors cursor-pointer"
+                                  className="p-1.5 rounded-md bg-[#F4F3EE] hover:bg-[#166534] text-[#141413] hover:text-white transition-colors cursor-pointer"
                                 >
                                   <Phone className="w-3 h-3" />
                                 </button>
@@ -406,7 +424,7 @@ export default function CounsellorView({
                                   type="button"
                                   onClick={() => onTriggerProxy(lead, 'WHATSAPP')}
                                   title="WhatsApp Proxy"
-                                  className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white transition-colors cursor-pointer"
+                                  className="p-1.5 rounded-md bg-[#F4F3EE] hover:bg-[#166534] text-[#141413] hover:text-white transition-colors cursor-pointer"
                                 >
                                   <MessageSquare className="w-3 h-3" />
                                 </button>
@@ -420,13 +438,13 @@ export default function CounsellorView({
                                     handleStageChange(lead.id, nextStage);
                                   }}
                                   title={`Advance to ${nextStage}`}
-                                  className="px-2 py-1 rounded-lg bg-[#F6F5F1] hover:bg-teal-700 text-stone-700 hover:text-white text-[10px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                  className="px-2 py-1 rounded-md border border-[#E5E3DC] bg-white hover:bg-[#166534] hover:border-[#166534] text-[#141413] hover:text-white text-[10px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
                                 >
                                   Advance
                                   <ArrowRight className="w-2.5 h-2.5" />
                                 </button>
                               ) : (
-                                <span className="text-[10px] font-bold text-emerald-700 inline-flex items-center gap-0.5">
+                                <span className="text-[10px] font-semibold text-[#166534] inline-flex items-center gap-0.5">
                                   <CheckCircle2 className="w-3 h-3" /> Done
                                 </span>
                               )}
@@ -457,31 +475,36 @@ export default function CounsellorView({
           )}
         </div>
       ) : (
-        /* === COMPACT, HIGH-SIGNAL SPLIT COUNSELLOR WORKSPACE === */
+        /* === SWISS SPLIT COUNSELLOR WORKSPACE (MATCHING SWISS-01-ALPINE-PAPER) === */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          {/* Left: Compact Priority-Coded Lead List */}
+          {/* Left: Student Queue */}
           <div
             onCopy={(e) => {
               e.preventDefault();
               onCopyBlocked?.(selectedLeadId);
             }}
-            className="pii-protected lg:col-span-5 xl:col-span-4 crm-card rounded-2xl overflow-hidden"
+            className="pii-protected lg:col-span-5 xl:col-span-4 swiss-card rounded-xl overflow-hidden"
           >
-            <div className="px-4 py-3 border-b border-[#ECEAE4] bg-[#FAF9F6] flex items-center justify-between">
-              <span className="text-xs font-bold text-[#0C111D]">
-                Assigned Students ({filteredLeads.length})
+            <div className="px-4 py-3.5 border-b border-[#E5E3DC] flex items-center justify-between">
+              <div>
+                <div className="text-sm font-bold text-[#141413]">
+                  Student Queue ({filteredLeads.length})
+                </div>
+                <div className="text-[11px] text-[#6E6C66]">Sorted by urgency &amp; recent activity</div>
+              </div>
+              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F4F3EE] text-[#6E6C66] border border-[#E5E3DC]">
+                MASKED
               </span>
-              <span className="text-[10px] font-mono text-stone-400">Priority Coded</span>
             </div>
 
             {loading ? (
-              <div className="p-8 text-center text-xs text-stone-400">Loading students...</div>
+              <div className="p-8 text-center text-xs text-[#6E6C66]">Loading students...</div>
             ) : filteredLeads.length === 0 ? (
-              <div className="p-8 text-center text-xs text-stone-400">
+              <div className="p-8 text-center text-xs text-[#6E6C66]">
                 No students match your current filter.
               </div>
             ) : (
-              <div className="divide-y divide-[#F0EEE8] max-h-[720px] overflow-y-auto">
+              <div className="p-2.5 space-y-2 max-h-[720px] overflow-y-auto">
                 {filteredLeads.map((lead) => {
                   const selected = lead.id === selectedLeadId;
                   const prio = PRIORITY_STYLES[lead.priority] || PRIORITY_STYLES.MEDIUM;
@@ -489,23 +512,22 @@ export default function CounsellorView({
                     <div
                       key={lead.id}
                       onClick={() => setSelectedLeadId(lead.id)}
-                      className={`group p-3 pl-4 cursor-pointer transition-all relative ${
-                        selected ? 'bg-teal-50/55' : 'bg-white hover:bg-[#FAF9F6]'
+                      className={`p-3 rounded-lg border cursor-pointer transition-colors relative overflow-hidden ${
+                        selected
+                          ? 'bg-[#F2F6F3] border-[#166534]'
+                          : 'bg-white border-[#E5E3DC] hover:bg-[#FAF9F6]'
                       }`}
                     >
-                      {/* Priority Color Edge */}
-                      <div
-                        className={`absolute left-0 top-0 bottom-0 transition-all ${
-                          selected ? 'w-1.5 bg-teal-700' : `w-1 ${prio.stripe}`
-                        }`}
-                      />
+                      {selected && (
+                        <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#166534]" />
+                      )}
 
                       <div className="flex items-start gap-2.5">
                         <div
-                          className={`w-8 h-8 rounded-lg text-[11px] font-bold flex items-center justify-center shrink-0 ${
+                          className={`w-8 h-8 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0 border ${
                             selected
-                              ? 'bg-[#0C111D] text-white'
-                              : 'bg-[#F2F0EA] text-[#0C111D]'
+                              ? 'bg-[#166534] text-white border-[#166534]'
+                              : 'bg-[#F4F3EE] text-[#141413] border-[#E5E3DC]'
                           }`}
                         >
                           {getInitials(lead.fullName)}
@@ -513,34 +535,33 @@ export default function CounsellorView({
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-1.5">
-                            <div className="flex items-center gap-1.5 min-w-0">
-                              <span className="text-[13px] font-bold text-[#0C111D] truncate">
-                                {lead.fullName}
-                              </span>
-                              <span
-                                className={`w-1.5 h-1.5 rounded-full shrink-0 ${prio.dot}`}
-                                title={`${prio.label} Priority`}
-                              />
-                            </div>
-                            <span
-                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${
-                                STAGE_STYLES[lead.stage] || 'bg-stone-100 text-stone-700 border-stone-200'
-                              }`}
-                            >
-                              {lead.stage}
+                            <span className="text-[13px] font-bold text-[#141413] truncate">
+                              {lead.fullName}
                             </span>
+                            {lead.sla?.breached ? (
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] shrink-0">
+                                SLA Overdue
+                              </span>
+                            ) : (
+                              <span
+                                className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${
+                                  STAGE_STYLES[lead.stage] || 'bg-[#F4F3EE] text-[#141413] border-[#E5E3DC]'
+                                }`}
+                              >
+                                {lead.stage}
+                              </span>
+                            )}
                           </div>
 
-                          <div className="text-[11px] text-stone-500 truncate mt-0.5">
+                          <div className="text-[11px] text-[#6E6C66] truncate mt-0.5">
                             {lead.programInterest}
                           </div>
 
-                          <div className="mt-2 flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-mono text-stone-600">
+                          <div className="mt-2.5 pt-2 border-t border-[#E5E3DC]/70 flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-mono font-semibold text-[#141413]">
                               {lead.maskedPhone}
                             </span>
 
-                            {/* Fast 1-Click Inline Action Strip */}
                             <div
                               className="flex items-center gap-1"
                               onClick={(e) => e.stopPropagation()}
@@ -549,7 +570,7 @@ export default function CounsellorView({
                                 type="button"
                                 onClick={() => onTriggerProxy(lead, 'CALL')}
                                 title="Call via Masked Proxy"
-                                className="p-1.5 rounded-lg bg-[#F2F0EA] hover:bg-[#0C111D] text-stone-700 hover:text-white transition-colors cursor-pointer"
+                                className="p-1.5 rounded-md bg-white border border-[#E5E3DC] hover:bg-[#166534] hover:border-[#166534] text-[#141413] hover:text-white transition-colors cursor-pointer"
                               >
                                 <Phone className="w-3 h-3" />
                               </button>
@@ -557,30 +578,30 @@ export default function CounsellorView({
                                 type="button"
                                 onClick={() => onTriggerProxy(lead, 'WHATSAPP')}
                                 title="WhatsApp Proxy"
-                                className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white transition-colors cursor-pointer"
+                                className="p-1.5 rounded-md bg-white border border-[#E5E3DC] hover:bg-[#166534] hover:border-[#166534] text-[#141413] hover:text-white transition-colors cursor-pointer"
                               >
                                 <MessageSquare className="w-3 h-3" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => onTriggerProxy(lead, 'SMS')}
-                                title="DLT SMS Proxy"
-                                className="p-1.5 rounded-lg bg-teal-50 hover:bg-teal-700 text-teal-700 hover:text-white transition-colors cursor-pointer"
+                                title="SMS Proxy"
+                                className="p-1.5 rounded-md bg-white border border-[#E5E3DC] hover:bg-[#166534] hover:border-[#166534] text-[#141413] hover:text-white transition-colors cursor-pointer"
                               >
                                 <Smartphone className="w-3 h-3" />
                               </button>
                             </div>
                           </div>
 
-                          <div className="mt-1.5 flex items-center justify-between text-[10px] text-stone-400">
+                          <div className="mt-1.5 flex items-center justify-between text-[10.5px] text-[#6E6C66]">
                             <span className="inline-flex items-center gap-1 truncate">
                               <MapPin className="w-2.5 h-2.5 shrink-0" />
                               {lead.city} • {formatRelativeHours(lead.lastInteractionAt)}
                             </span>
-                            {lead.sla?.breached && (
-                              <span className="inline-flex items-center gap-0.5 font-bold text-rose-600 shrink-0">
-                                <AlertTriangle className="w-3 h-3" />
-                                SLA Due
+                            {lead.priority === 'HIGH' && (
+                              <span className="inline-flex items-center gap-1 font-medium text-[#14532D] shrink-0">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#166534]" />
+                                High
                               </span>
                             )}
                           </div>
@@ -593,7 +614,7 @@ export default function CounsellorView({
             )}
           </div>
 
-          {/* Right: Elevated Student Dossier */}
+          {/* Right: Student Dossier */}
           <div className="lg:col-span-7 xl:col-span-8">
             <StudentTimelinePanel
               lead={selectedDetail?.lead}
