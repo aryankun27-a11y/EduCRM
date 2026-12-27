@@ -1,5 +1,8 @@
 # EduCRM — Zero-Trust, Omnichannel Admissions CRM (DPDP Act Ready)
 
+**Live Demo:** https://educrm-zero-trust.onrender.com  
+**Tester Credentials & Walkthrough:** [TESTER_CREDENTIALS.md](./TESTER_CREDENTIALS.md)
+
 **EduCRM** is a lightweight, low-cost, self-hostable admissions operations CRM engineered specifically for **Indian higher education institutions** preparing for full enforcement of the **Digital Personal Data Protection (DPDP) Act, 2023 (enforcement May 2027)**.
 
 Instead of exposing raw applicant mobile numbers, parent numbers, and email addresses to hundreds of browser sessions and third-party SaaS clouds, EduCRM enforces a strict **Zero-Trust Perimeter + Zero Raw Client PII + Action-Only Proxy** architecture on a single self-hosted Node.js + SQLite process costing **under ₹90/counsellor seat/month** at campus scale.

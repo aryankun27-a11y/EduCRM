@@ -8,7 +8,8 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Local Live URL** | http://127.0.0.1:3001 |
+| **Live Hosted URL** | https://educrm-zero-trust.onrender.com |
+| **Local Dev URL** | http://127.0.0.1:3001 |
 | **Campus Enrollment Code** | `CAMPUS-2027` |
 | **Shared Staff Password** | `EduCRM@2027` |
 
@@ -31,7 +32,7 @@
 ## 3. Recommended 3-Minute Security Verification Walkthrough
 
 1. **Test Unregistered Device Block (HTTP 403):**
-   - Open http://127.0.0.1:3001 in a fresh browser/incognito window.
+   - Open https://educrm-zero-trust.onrender.com in a fresh browser/incognito window.
    - Without registering, try signing in with `ananya.counsellor@gmail.com` / `EduCRM@2027`.
    - **Expected:** Genuine **HTTP 403 Sign-In Blocked — Unregistered Device** screen + `CRITICAL` immutable audit ID.
 
