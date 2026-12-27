@@ -93,11 +93,40 @@ export const ROLE_LABELS = {
 };
 
 export const STAGE_STYLES = {
-  New: 'bg-slate-100 text-slate-700 border-slate-200/80',
-  Contacted: 'bg-blue-50 text-blue-700 border-blue-200/80',
-  'Campus Visit': 'bg-amber-50 text-amber-700 border-amber-200/80',
-  Offered: 'bg-violet-50 text-violet-700 border-violet-200/80',
-  Enrolled: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+  New: 'bg-stone-100 text-stone-700 border-stone-200/90',
+  Contacted: 'bg-teal-50 text-teal-800 border-teal-200/90',
+  'Campus Visit': 'bg-amber-50 text-amber-800 border-amber-200/90',
+  Offered: 'bg-indigo-50 text-indigo-800 border-indigo-200/90',
+  Enrolled: 'bg-emerald-50 text-emerald-800 border-emerald-200/90',
+};
+
+export const STAGE_BAR_COLORS = {
+  New: '#78716C',
+  Contacted: '#0F766E',
+  'Campus Visit': '#D97706',
+  Offered: '#4338CA',
+  Enrolled: '#059669',
+};
+
+export const PRIORITY_STYLES = {
+  HIGH: {
+    stripe: 'bg-rose-500',
+    badge: 'bg-rose-50 text-rose-700 border-rose-200/90',
+    dot: 'bg-rose-500',
+    label: 'High',
+  },
+  MEDIUM: {
+    stripe: 'bg-amber-500',
+    badge: 'bg-amber-50 text-amber-800 border-amber-200/90',
+    dot: 'bg-amber-500',
+    label: 'Medium',
+  },
+  LOW: {
+    stripe: 'bg-stone-300',
+    badge: 'bg-stone-100 text-stone-600 border-stone-200',
+    dot: 'bg-stone-400',
+    label: 'Low',
+  },
 };
 
 export const CHANNEL_LABELS = {

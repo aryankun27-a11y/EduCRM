@@ -234,20 +234,20 @@ export default function TeamLeadView({
     <div className="space-y-5">
       {/* Workload & Allocation Cards (shown on both Workload tab and compactly on Queue tab) */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
-        <div className="bg-slate-900 text-white rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+        <div className="bg-[#0C111D] text-white rounded-2xl p-4 shadow-md border border-white/10 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-300">Intake Queue</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-emerald-300">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
               Next RR: {overview?.nextRoundRobinCounsellor?.employee_code || '—'}
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-6">
             <div>
-              <div className="text-2xl font-bold text-amber-300">{overview?.unassignedCount ?? '—'}</div>
+              <div className="text-2xl font-extrabold text-amber-300">{overview?.unassignedCount ?? '—'}</div>
               <div className="text-[11px] text-slate-400">Unassigned</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-rose-400">{overview?.totalSlaBreaches ?? '—'}</div>
+              <div className="text-2xl font-extrabold text-rose-400">{overview?.totalSlaBreaches ?? '—'}</div>
               <div className="text-[11px] text-slate-400">SLA Breaches</div>
             </div>
           </div>
@@ -256,7 +256,7 @@ export default function TeamLeadView({
               type="button"
               disabled={allocating || (overview?.unassignedCount || 0) === 0}
               onClick={handleRunRoundRobin}
-              className="flex-1 py-1.5 px-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 py-1.5 px-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:opacity-40 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Shuffle className="w-3.5 h-3.5" />
               {allocating ? 'Assigning...' : 'Auto-Assign'}
@@ -275,40 +275,40 @@ export default function TeamLeadView({
         {counsellors.map((c) => (
           <div
             key={c.id}
-            className={`bg-white rounded-2xl p-4 border shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${
-              c.isNextRoundRobin ? 'border-blue-400 ring-2 ring-blue-500/10' : 'border-slate-200/80'
+            className={`crm-card rounded-2xl p-4 ${
+              c.isNextRoundRobin ? 'border-teal-500 ring-2 ring-teal-600/15' : ''
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#F2F0EA] text-[#0C111D] text-xs font-bold flex items-center justify-center shrink-0">
                   {getInitials(c.name)}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-900 truncate">{c.name}</div>
-                  <div className="text-[11px] text-slate-400 truncate">{c.department}</div>
+                  <div className="text-xs font-bold text-[#0C111D] truncate">{c.name}</div>
+                  <div className="text-[11px] text-stone-400 truncate">{c.department}</div>
                 </div>
               </div>
               {c.isNextRoundRobin && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 shrink-0">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80 shrink-0">
                   Next
                 </span>
               )}
             </div>
-            <div className="mt-3.5 grid grid-cols-3 gap-2 text-center bg-slate-50/90 rounded-xl p-2 border border-slate-100">
+            <div className="mt-3.5 grid grid-cols-3 gap-2 text-center bg-[#FAF9F6] rounded-xl p-2 border border-[#ECEAE4]">
               <div>
-                <div className="text-sm font-bold text-slate-950">{c.assignedCount}</div>
-                <div className="text-[10px] text-slate-500">Assigned</div>
+                <div className="text-sm font-extrabold text-[#0C111D]">{c.assignedCount}</div>
+                <div className="text-[10px] text-stone-500">Assigned</div>
               </div>
               <div>
-                <div className={`text-sm font-bold ${c.slaBreachedCount > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                <div className={`text-sm font-extrabold ${c.slaBreachedCount > 0 ? 'text-rose-600' : 'text-emerald-700'}`}>
                   {c.slaBreachedCount}
                 </div>
-                <div className="text-[10px] text-slate-500">SLA Due</div>
+                <div className="text-[10px] text-stone-500">SLA Due</div>
               </div>
               <div>
-                <div className="text-sm font-bold text-emerald-600">{c.enrolledCount}</div>
-                <div className="text-[10px] text-slate-500">Enrolled</div>
+                <div className="text-sm font-extrabold text-emerald-700">{c.enrolledCount}</div>
+                <div className="text-[10px] text-stone-500">Enrolled</div>
               </div>
             </div>
           </div>
@@ -316,7 +316,7 @@ export default function TeamLeadView({
       </div>
 
       {/* Queue Table */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
+      <div className="crm-card rounded-2xl overflow-hidden">
         <div className="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <button

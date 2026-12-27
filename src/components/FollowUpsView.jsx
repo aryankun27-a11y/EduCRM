@@ -82,24 +82,24 @@ export default function FollowUpsView({
     <div className="space-y-5">
       {/* Clean Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-slate-500">Overdue Follow-ups</div>
-          <div className={`text-2xl font-bold mt-1 ${overdueList.length > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+        <div className="crm-card rounded-2xl p-4">
+          <div className="text-xs font-medium text-stone-500">Overdue Follow-ups</div>
+          <div className={`text-2xl font-extrabold mt-1 ${overdueList.length > 0 ? 'text-rose-600' : 'text-emerald-700'}`}>
             {overdueList.length}
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Needs immediate outreach</div>
+          <div className="text-[11px] text-stone-400 mt-0.5">Needs immediate outreach</div>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-slate-500">Total Pending</div>
-          <div className="text-2xl font-bold text-slate-950 mt-1">{pendingList.length}</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Active scheduled reminders</div>
+        <div className="crm-card rounded-2xl p-4">
+          <div className="text-xs font-medium text-stone-500">Total Pending</div>
+          <div className="text-2xl font-extrabold text-[#0C111D] mt-1">{pendingList.length}</div>
+          <div className="text-[11px] text-stone-400 mt-0.5">Active scheduled reminders</div>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-slate-500">Completed</div>
-          <div className="text-2xl font-bold text-emerald-600 mt-1">{completedList.length}</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Logged to immutable audit trail</div>
+        <div className="crm-card rounded-2xl p-4">
+          <div className="text-xs font-medium text-stone-500">Completed</div>
+          <div className="text-2xl font-extrabold text-emerald-700 mt-1">{completedList.length}</div>
+          <div className="text-[11px] text-stone-400 mt-0.5">Logged to immutable audit trail</div>
         </div>
       </div>
 

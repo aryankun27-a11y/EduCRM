@@ -18,9 +18,9 @@ import {
   RotateCcw,
   LogOut,
   Radio,
+  TrendingUp,
 } from 'lucide-react';
 import {
-  CHANNEL_LABELS,
   ROLE_LABELS,
   STAGE_STYLES,
   formatIstShortTime,
@@ -28,6 +28,11 @@ import {
   getInitials,
 } from '../utils/formatters';
 import StudentTimelinePanel from './StudentTimelinePanel';
+import {
+  ChannelDonutChart,
+  CircularGauge,
+  VisualConversionFunnel,
+} from './AnalyticsCharts';
 
 export default function ManagerView({
   api,
@@ -204,69 +209,68 @@ export default function ManagerView({
   const counsellorPerf = analytics?.counsellorPerformance || [];
   const channelCounts = analytics?.channelCounts || [];
   const posture = analytics?.securityPosture || {};
+  const devSummary = devicesData?.summary || {};
   const redFlags = auditData?.redFlagAlerts || [];
   const auditEntries = auditData?.entries || [];
-  const maxChannelCount = Math.max(1, ...channelCounts.map((c) => c.count));
 
+  // === TAB: DEVICES & LIVE SESSIONS ===
   if (activeTab === 'devices') {
-    const devSummary = devicesData?.summary || {};
     const devicesList = devicesData?.devices || [];
     const activeSessions = devicesData?.activeSessions || [];
 
     return (
       <div className="space-y-5">
-        {/* Summary KPI Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            <div className="text-xs font-medium text-slate-500">Active Workstations</div>
-            <div className="text-2xl font-bold text-emerald-600 mt-1">
+          <div className="crm-card rounded-2xl p-4">
+            <div className="text-xs font-medium text-stone-500">Active Workstations</div>
+            <div className="text-2xl font-extrabold text-emerald-700 mt-1">
               {devSummary.activeDevices ?? 0}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Authorized for login</div>
+            <div className="text-[11px] text-stone-400 mt-0.5">Authorized for login</div>
           </div>
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            <div className="text-xs font-medium text-slate-500">Self-Enrolled Browsers</div>
-            <div className="text-2xl font-bold text-blue-600 mt-1">
+          <div className="crm-card rounded-2xl p-4">
+            <div className="text-xs font-medium text-stone-500">Self-Enrolled Browsers</div>
+            <div className="text-2xl font-extrabold text-teal-700 mt-1">
               {devSummary.selfEnrolledCount ?? 0}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Registered via Enrollment Code</div>
+            <div className="text-[11px] text-stone-400 mt-0.5">Enrolled via Campus Code</div>
           </div>
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            <div className="text-xs font-medium text-slate-500">Live Active Sessions</div>
-            <div className="text-2xl font-bold text-slate-950 mt-1">
+          <div className="crm-card rounded-2xl p-4">
+            <div className="text-xs font-medium text-stone-500">Live Active Sessions</div>
+            <div className="text-2xl font-extrabold text-[#0C111D] mt-1">
               {devSummary.activeSessionsCount ?? 0}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Signed-in right now</div>
+            <div className="text-[11px] text-stone-400 mt-0.5">Signed-in right now</div>
           </div>
-          <div className="bg-white border border-rose-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="crm-card rounded-2xl p-4 border-rose-200">
             <div className="text-xs font-medium text-rose-600">Revoked Devices</div>
-            <div className="text-2xl font-bold text-rose-600 mt-1">
+            <div className="text-2xl font-extrabold text-rose-600 mt-1">
               {devSummary.revokedDevices ?? 0}
             </div>
             <div className="text-[11px] text-rose-400 mt-0.5">Blocked with HTTP 403</div>
           </div>
         </div>
 
-        {/* Live Active Sessions Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+        {/* Live Active Sessions */}
+        <div className="crm-card rounded-2xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#ECEAE4] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 flex items-center justify-center">
                 <Radio className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-slate-950">
+                <h2 className="text-sm font-bold text-[#0C111D]">
                   Live Active Sessions ({activeSessions.length})
                 </h2>
-                <p className="text-[11px] text-slate-500">
-                  Real-time view of every staff account currently signed in and which device they are using
+                <p className="text-[11px] text-stone-500">
+                  Real-time view of every signed-in staff member and their exact workstation
                 </p>
               </div>
             </div>
             <button
               type="button"
               onClick={loadManagerConsole}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-600 inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl border border-[#E2DFD7] bg-white hover:bg-[#FAF9F6] text-xs font-semibold text-stone-600 inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               Refresh
@@ -276,7 +280,7 @@ export default function ManagerView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold text-slate-400">
+                <tr className="border-b border-[#ECEAE4] bg-[#FAF9F6] text-[11px] font-semibold text-stone-400">
                   <th className="py-3 px-4">Signed-In Staff</th>
                   <th className="py-3 px-4">Device &amp; Browser</th>
                   <th className="py-3 px-4">IP Address</th>
@@ -284,38 +288,38 @@ export default function ManagerView({
                   <th className="py-3 px-4 text-right">Session Control</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className="divide-y divide-[#F0EEE8] text-xs">
                 {activeSessions.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-slate-400">
+                    <td colSpan={5} className="py-8 text-center text-stone-400">
                       No active staff sessions.
                     </td>
                   </tr>
                 ) : (
                   activeSessions.map((s) => (
-                    <tr key={s.sessionId} className="hover:bg-slate-50/80">
+                    <tr key={s.sessionId} className="hover:bg-[#FAF9F6]">
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-slate-950">{s.userName}</span>
-                          <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                          <span className="font-bold text-[#0C111D]">{s.userName}</span>
+                          <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F2F0EA] text-stone-600">
                             {ROLE_LABELS[s.userRole] || s.userRole}
                           </span>
                           {s.isCurrentSession && (
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80">
                               This Session
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] font-mono text-slate-400 mt-0.5">{s.userEmail}</div>
+                        <div className="text-[11px] font-mono text-stone-400 mt-0.5">{s.userEmail}</div>
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-slate-800">{s.deviceName}</div>
-                        <div className="text-[11px] font-mono text-slate-400">
+                        <div className="font-semibold text-[#0C111D]">{s.deviceName}</div>
+                        <div className="text-[11px] font-mono text-stone-400">
                           {s.deviceToken} • {s.browserSummary}
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-700">{s.ipAddress}</td>
-                      <td className="py-3 px-4 text-[11px] text-slate-500">
+                      <td className="py-3 px-4 font-mono text-[11px] text-stone-700">{s.ipAddress}</td>
+                      <td className="py-3 px-4 text-[11px] text-stone-500">
                         {formatIstShortTime(s.createdAt)}
                       </td>
                       <td className="py-3 px-4 text-right">
@@ -323,7 +327,7 @@ export default function ManagerView({
                           type="button"
                           disabled={deviceActionBusy === s.sessionId}
                           onClick={() => handleForceRevokeSession(s)}
-                          className="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-300 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg border border-[#E2DFD7] hover:border-rose-300 bg-white hover:bg-rose-50 text-stone-700 hover:text-rose-700 text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
                         >
                           <LogOut className="w-3 h-3" />
                           Force Sign Out
@@ -337,28 +341,26 @@ export default function ManagerView({
           </div>
         </div>
 
-        {/* Registered Devices Registry Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
-                <MonitorSmartphone className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className="text-sm font-bold text-slate-950">
-                  Registered Device Registry ({devicesList.length})
-                </h2>
-                <p className="text-[11px] text-slate-500">
-                  Revoking any device terminates its sessions immediately and blocks future access with HTTP 403
-                </p>
-              </div>
+        {/* Registered Devices Registry */}
+        <div className="crm-card rounded-2xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#ECEAE4] flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-[#0C111D] text-emerald-400 flex items-center justify-center">
+              <MonitorSmartphone className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="text-sm font-bold text-[#0C111D]">
+                Registered Device Registry ({devicesList.length})
+              </h2>
+              <p className="text-[11px] text-stone-500">
+                Revoking any device terminates its sessions immediately and blocks access with HTTP 403
+              </p>
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold text-slate-400">
+                <tr className="border-b border-[#ECEAE4] bg-[#FAF9F6] text-[11px] font-semibold text-stone-400">
                   <th className="py-3 px-4">Device &amp; ID</th>
                   <th className="py-3 px-4">System &amp; Location</th>
                   <th className="py-3 px-4">Last Logged-In User</th>
@@ -367,44 +369,44 @@ export default function ManagerView({
                   <th className="py-3 px-4 text-right">Access Control</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className="divide-y divide-[#F0EEE8] text-xs">
                 {devicesList.map((dev) => (
                   <tr
                     key={dev.deviceToken}
                     className={
                       dev.status === 'REVOKED'
-                        ? 'bg-rose-50/30 hover:bg-rose-50/50'
+                        ? 'bg-rose-50/35 hover:bg-rose-50/55'
                         : dev.isCurrentDevice
-                          ? 'bg-blue-50/30 hover:bg-blue-50/50'
-                          : 'hover:bg-slate-50/80'
+                          ? 'bg-teal-50/35 hover:bg-teal-50/55'
+                          : 'hover:bg-[#FAF9F6]'
                     }
                   >
                     <td className="py-3 px-4">
-                      <div className="flex items-center gap-2">
-                        <Laptop className="w-4 h-4 text-slate-400 shrink-0" />
+                      <div className="flex items-center gap-2.5">
+                        <Laptop className="w-4 h-4 text-stone-400 shrink-0" />
                         <div>
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-semibold text-slate-950">{dev.assetTag}</span>
+                            <span className="font-bold text-[#0C111D]">{dev.assetTag}</span>
                             {dev.enrollmentMethod === 'ENROLLMENT_CODE' && (
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/70">
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80">
                                 Self-Enrolled
                               </span>
                             )}
                             {dev.isCurrentDevice && (
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-900 text-white">
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#0C111D] text-white">
                                 This Browser
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] font-mono text-slate-400 mt-0.5">
+                          <div className="text-[11px] font-mono text-stone-400 mt-0.5">
                             {dev.deviceToken}
                           </div>
                         </div>
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="text-slate-800 font-medium">{dev.hostname}</div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-[#0C111D] font-medium">{dev.hostname}</div>
+                      <div className="text-[11px] text-stone-400">
                         {dev.campusZone}
                         {dev.screenInfo ? ` • ${dev.screenInfo}` : ''}
                       </div>
@@ -412,20 +414,20 @@ export default function ManagerView({
                     <td className="py-3 px-4">
                       {dev.lastUserName ? (
                         <div>
-                          <div className="font-medium text-slate-800">{dev.lastUserName}</div>
+                          <div className="font-semibold text-[#0C111D]">{dev.lastUserName}</div>
                           {dev.lastUserEmail && (
-                            <div className="text-[11px] font-mono text-slate-400">
+                            <div className="text-[11px] font-mono text-stone-400">
                               {dev.lastUserEmail}
                             </div>
                           )}
                         </div>
                       ) : (
-                        <span className="text-slate-400">No login yet</span>
+                        <span className="text-stone-400">No login yet</span>
                       )}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-mono text-[11px] text-slate-700">{dev.lastIp}</div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="font-mono text-[11px] text-stone-700">{dev.lastIp}</div>
+                      <div className="text-[11px] text-stone-400">
                         {formatRelativeHours(dev.lastSeenAt)}
                       </div>
                     </td>
@@ -474,23 +476,24 @@ export default function ManagerView({
     );
   }
 
+  // === TAB: ALL CAMPUS LEADS ===
   if (activeTab === 'all-leads') {
     return (
       <div className="space-y-5">
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
-          <div className="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div className="crm-card rounded-2xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#ECEAE4] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">Campus Leads Directory ({leads.length})</h2>
-              <p className="text-xs text-slate-500">All contact fields stay masked server-side even for Directors.</p>
+              <h2 className="text-sm font-bold text-[#0C111D]">Campus Leads Directory ({leads.length})</h2>
+              <p className="text-xs text-stone-500">All contact details remain masked server-side even for Directors.</p>
             </div>
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={leadSearch}
                 onChange={(e) => setLeadSearch(e.target.value)}
                 placeholder="Search student, city, course..."
-                className="pl-9 pr-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 w-60 focus:outline-none focus:border-blue-600"
+                className="pl-9 pr-3.5 py-2 rounded-xl border border-[#E2DFD7] bg-[#FAF9F6] focus:bg-white text-xs text-[#0C111D] w-64 focus:outline-none focus:border-teal-700"
               />
             </div>
           </div>
@@ -504,7 +507,7 @@ export default function ManagerView({
           >
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold text-slate-400">
+                <tr className="border-b border-[#ECEAE4] bg-[#FAF9F6] text-[11px] font-semibold text-stone-400">
                   <th className="py-3 px-4">Student</th>
                   <th className="py-3 px-4">Masked Contact</th>
                   <th className="py-3 px-4">Stage</th>
@@ -512,44 +515,44 @@ export default function ManagerView({
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className="divide-y divide-[#F0EEE8] text-xs">
                 {leads.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-slate-50/80">
+                  <tr key={lead.id} className="hover:bg-[#FAF9F6]">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#F2F0EA] text-[#0C111D] text-[11px] font-bold flex items-center justify-center shrink-0">
                           {getInitials(lead.fullName)}
                         </div>
                         <div>
-                          <div className="font-semibold text-slate-950">{lead.fullName}</div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="font-bold text-[#0C111D]">{lead.fullName}</div>
+                          <div className="text-[11px] text-stone-500">
                             {lead.programInterest} • {lead.city}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-4 font-mono text-[11px] text-slate-700">
+                    <td className="py-3 px-4 font-mono text-[11px] text-stone-700">
                       <div>{lead.maskedPhone}</div>
-                      <div className="text-slate-400">{lead.maskedEmail}</div>
+                      <div className="text-stone-400">{lead.maskedEmail}</div>
                     </td>
                     <td className="py-3 px-4">
                       <span
                         className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
-                          STAGE_STYLES[lead.stage] || 'bg-slate-100 text-slate-700 border-slate-200'
+                          STAGE_STYLES[lead.stage] || 'bg-stone-100 text-stone-700 border-stone-200'
                         }`}
                       >
                         {lead.stage}
                       </span>
-                      <div className="text-[10px] text-slate-400 mt-1">
+                      <div className="text-[10px] text-stone-400 mt-1">
                         {formatRelativeHours(lead.lastInteractionAt)}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-slate-700">{lead.assignedCounsellorName}</td>
+                    <td className="py-3 px-4 text-stone-700">{lead.assignedCounsellorName}</td>
                     <td className="py-3 px-4 text-right">
                       <button
                         type="button"
                         onClick={() => openInspect(lead.id)}
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg border border-[#E2DFD7] bg-white hover:bg-[#0C111D] hover:text-white text-stone-700 text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         Inspect
@@ -565,11 +568,11 @@ export default function ManagerView({
         {(inspectDetail || inspectLoading) && (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">Student Dossier</span>
+              <span className="text-xs font-semibold text-stone-500">Student Dossier</span>
               <button
                 type="button"
                 onClick={() => setInspectDetail(null)}
-                className="text-xs font-medium text-slate-500 hover:text-slate-900 inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-stone-500 hover:text-[#0C111D] inline-flex items-center gap-1 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" /> Close
               </button>
@@ -592,12 +595,12 @@ export default function ManagerView({
     );
   }
 
+  // === TAB: SECURITY & AUDIT ===
   if (activeTab === 'security') {
     return (
       <div className="space-y-5">
-        {/* Top Action Strip + Chain Verification */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
             <span className="px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
               Blocked Exports: {posture.blockedExports ?? 0}
             </span>
@@ -614,7 +617,7 @@ export default function ManagerView({
               type="button"
               onClick={handleVerifyHashChain}
               disabled={verifyingChain}
-              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4" />
               {verifyingChain ? 'Verifying SHA-256...' : 'Verify SHA-256 Audit Chain'}
@@ -622,19 +625,18 @@ export default function ManagerView({
             <button
               type="button"
               onClick={loadManagerConsole}
-              className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 cursor-pointer"
+              className="p-2 rounded-xl border border-[#E2DFD7] bg-white hover:bg-[#FAF9F6] text-stone-600 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             </button>
           </div>
         </div>
 
-        {/* Verification Proof Card */}
         {chainVerification && (
           <div
             className={`rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 ${
               chainVerification.valid
-                ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
+                ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
                 : 'bg-rose-50 border-rose-300 text-rose-950'
             }`}
           >
@@ -661,22 +663,22 @@ export default function ManagerView({
           </div>
         )}
 
-        {/* Red-Flagged Security Alerts */}
-        <div className="bg-white border border-rose-200 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
-          <div className="px-5 py-3.5 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between">
+        {/* Red-Flagged Security Incidents */}
+        <div className="crm-card rounded-2xl border-rose-200 overflow-hidden">
+          <div className="px-5 py-3.5 bg-rose-50/80 border-b border-rose-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-rose-600" />
               <h2 className="text-xs font-bold text-rose-950">
                 Red-Flagged Security Incidents ({redFlags.length})
               </h2>
             </div>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">
               Critical Alerts
             </span>
           </div>
           <div className="divide-y divide-rose-100/70 max-h-[300px] overflow-y-auto">
             {redFlags.length === 0 ? (
-              <div className="p-6 text-xs text-slate-500 text-center">
+              <div className="p-6 text-xs text-stone-500 text-center">
                 No critical security alerts recorded.
               </div>
             ) : (
@@ -684,15 +686,15 @@ export default function ManagerView({
                 <div key={alert.id} className="px-5 py-3 hover:bg-rose-50/30 transition-colors">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-mono font-bold text-rose-700">{alert.action}</span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-stone-400">
                       {formatIstShortTime(alert.timestamp)}
                     </span>
                   </div>
-                  <div className="mt-1 text-xs text-slate-800">
+                  <div className="mt-1 text-xs text-stone-800">
                     <strong>{alert.userName}</strong> ({alert.role}) —{' '}
-                    <span className="font-mono text-[11px] text-slate-500">{alert.endpoint}</span>
+                    <span className="font-mono text-[11px] text-stone-500">{alert.endpoint}</span>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[11px] font-mono text-slate-500">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[11px] font-mono text-stone-500">
                     <span>IP: <strong className="text-rose-700">{alert.ipAddress}</strong></span>
                     <span>Device: <strong className="text-rose-700">{alert.deviceId}</strong></span>
                     <span>HTTP {alert.httpStatus}</span>
@@ -704,18 +706,18 @@ export default function ManagerView({
           </div>
         </div>
 
-        {/* Immutable Audit Ledger Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        {/* Immutable Audit Ledger */}
+        <div className="crm-card rounded-2xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#ECEAE4] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-slate-900 text-emerald-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-[#0C111D] text-emerald-400 flex items-center justify-center">
                 <Lock className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-slate-950">
+                <h2 className="text-sm font-bold text-[#0C111D]">
                   Immutable Audit Ledger ({auditEntries.length} / {auditData?.summary?.total ?? 0})
                 </h2>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-stone-500">
                   Append-only SQLite triggers with sequential SHA-256 hash chaining
                 </p>
               </div>
@@ -728,10 +730,10 @@ export default function ManagerView({
                   setRedFlagsOnly(false);
                   setSeverityFilter('');
                 }}
-                className={`px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold cursor-pointer ${
                   !redFlagsOnly && severityFilter === ''
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#0C111D] text-white'
+                    : 'bg-[#F2F0EA] text-stone-600 hover:text-[#0C111D]'
                 }`}
               >
                 All
@@ -742,7 +744,7 @@ export default function ManagerView({
                   setRedFlagsOnly(true);
                   setSeverityFilter('');
                 }}
-                className={`px-2.5 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
                   redFlagsOnly
                     ? 'bg-rose-600 text-white'
                     : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
@@ -759,10 +761,10 @@ export default function ManagerView({
                     setRedFlagsOnly(false);
                     setSeverityFilter(sev);
                   }}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-xs font-semibold cursor-pointer ${
                     !redFlagsOnly && severityFilter === sev
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-100 text-slate-600 hover:text-slate-900'
+                      ? 'bg-teal-700 text-white'
+                      : 'bg-[#F2F0EA] text-stone-600 hover:text-[#0C111D]'
                   }`}
                 >
                   {sev}
@@ -774,7 +776,7 @@ export default function ManagerView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/50 text-[11px] font-semibold text-slate-400">
+                <tr className="border-b border-[#ECEAE4] bg-[#FAF9F6] text-[11px] font-semibold text-stone-400">
                   <th className="py-2.5 px-4">ID</th>
                   <th className="py-2.5 px-4">Timestamp</th>
                   <th className="py-2.5 px-4">Actor</th>
@@ -784,7 +786,7 @@ export default function ManagerView({
                   <th className="py-2.5 px-4">Hash</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className="divide-y divide-[#F0EEE8] text-xs">
                 {auditEntries.map((entry) => (
                   <tr
                     key={entry.id}
@@ -793,34 +795,34 @@ export default function ManagerView({
                         ? 'bg-rose-50/40 hover:bg-rose-50/70'
                         : entry.severity === 'WARN'
                           ? 'bg-amber-50/30 hover:bg-amber-50/50'
-                          : 'hover:bg-slate-50/80'
+                          : 'hover:bg-[#FAF9F6]'
                     }
                   >
-                    <td className="py-2.5 px-4 font-mono font-semibold text-slate-700 whitespace-nowrap">
+                    <td className="py-2.5 px-4 font-mono font-semibold text-stone-700 whitespace-nowrap">
                       {entry.id}
                     </td>
-                    <td className="py-2.5 px-4 text-[11px] text-slate-500 whitespace-nowrap">
+                    <td className="py-2.5 px-4 text-[11px] text-stone-500 whitespace-nowrap">
                       {formatIstShortTime(entry.timestamp)}
                     </td>
                     <td className="py-2.5 px-4">
-                      <div className="font-semibold text-slate-900">{entry.userName}</div>
-                      <div className="text-[10px] text-slate-400">{entry.role}</div>
+                      <div className="font-semibold text-[#0C111D]">{entry.userName}</div>
+                      <div className="text-[10px] text-stone-400">{entry.role}</div>
                     </td>
                     <td className="py-2.5 px-4 font-mono text-[11px] whitespace-nowrap">
-                      <div className={entry.severity === 'CRITICAL' ? 'text-rose-700 font-semibold' : 'text-slate-700'}>
+                      <div className={entry.severity === 'CRITICAL' ? 'text-rose-700 font-semibold' : 'text-stone-700'}>
                         {entry.deviceId}
                       </div>
-                      <div className="text-slate-400">{entry.ipAddress}</div>
+                      <div className="text-stone-400">{entry.ipAddress}</div>
                     </td>
                     <td className="py-2.5 px-4">
                       <div
                         className={`font-mono font-semibold text-[11px] ${
-                          entry.severity === 'CRITICAL' ? 'text-rose-700' : 'text-slate-800'
+                          entry.severity === 'CRITICAL' ? 'text-rose-700' : 'text-[#0C111D]'
                         }`}
                       >
                         {entry.action}
                       </div>
-                      <div className="text-[10px] font-mono text-slate-400">
+                      <div className="text-[10px] font-mono text-stone-400">
                         {entry.endpoint} • {entry.httpStatus}
                       </div>
                     </td>
@@ -831,13 +833,13 @@ export default function ManagerView({
                             ? 'bg-rose-100 text-rose-700 border-rose-200'
                             : entry.severity === 'WARN'
                               ? 'bg-amber-50 text-amber-700 border-amber-200'
-                              : 'bg-slate-100 text-slate-600 border-slate-200'
+                              : 'bg-[#F2F0EA] text-stone-600 border-[#E2DFD7]'
                         }`}
                       >
                         {entry.severity}
                       </span>
                     </td>
-                    <td className="py-2.5 px-4 font-mono text-[10px] text-slate-400" title={entry.entryHash}>
+                    <td className="py-2.5 px-4 font-mono text-[10px] text-stone-400" title={entry.entryHash}>
                       {entry.entryHash?.slice(0, 12)}…
                     </td>
                   </tr>
@@ -850,191 +852,224 @@ export default function ManagerView({
     );
   }
 
-  // Default: Overview Tab (Clean Executive Dashboard)
+  // === DEFAULT TAB: EXECUTIVE OVERVIEW WITH BESPOKE SVG CHARTS ===
+  const totalBlocked = (posture.blockedExports || 0) + (posture.blockedNetworkAttempts || 0);
+  const totalDevices = Math.max(1, devSummary.totalDevices || (posture.activeDevices || 0) + (posture.revokedDevices || 0));
+  const activeDevicePct = Math.round(((devSummary.activeDevices ?? posture.activeDevices ?? 0) / totalDevices) * 100);
+
   return (
     <div className="space-y-5">
-      {/* Executive KPI Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-slate-500">Total Pipeline</div>
-          <div className="text-2xl font-bold text-slate-950 mt-1">{kpis.totalLeads ?? '—'}</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">{kpis.unassignedCount ?? 0} unassigned</div>
-        </div>
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-slate-500">Enrolled</div>
-          <div className="text-2xl font-bold text-emerald-600 mt-1">
-            {kpis.enrolledCount ?? 0}{' '}
-            <span className="text-sm font-semibold text-slate-400">({kpis.overallConversionPct ?? 0}%)</span>
+      {/* Top Executive Row: 4 Metric Cards + Obsidian Security Posture Gauge */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div className="crm-card rounded-2xl p-4 flex flex-col justify-between">
+            <div className="text-xs font-medium text-stone-500">Total Pipeline</div>
+            <div className="text-3xl font-extrabold text-[#0C111D] mt-2 tracking-tight">
+              {kpis.totalLeads ?? '—'}
+            </div>
+            <div className="text-[11px] text-stone-400 mt-1">
+              {kpis.unassignedCount ?? 0} in intake queue
+            </div>
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">2027-28 Intake</div>
-        </div>
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-slate-500">DPDP Consent</div>
-          <div className="text-2xl font-bold text-emerald-600 mt-1">{kpis.dpdpConsentPct ?? 100}%</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Section 6 verified</div>
-        </div>
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-slate-500">PII Auto-Scrubbed</div>
-          <div className="text-2xl font-bold text-blue-600 mt-1">
-            {kpis.totalPiiTokensRedacted ?? 0}
+
+          <div className="crm-card rounded-2xl p-4 flex flex-col justify-between">
+            <div className="text-xs font-medium text-stone-500">Enrolled</div>
+            <div className="mt-2 flex items-baseline gap-1.5">
+              <span className="text-3xl font-extrabold text-emerald-700 tracking-tight">
+                {kpis.enrolledCount ?? 0}
+              </span>
+              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">
+                {kpis.overallConversionPct ?? 0}%
+              </span>
+            </div>
+            <div className="text-[11px] text-stone-400 mt-1 inline-flex items-center gap-1">
+              <TrendingUp className="w-3 h-3 text-emerald-600" />
+              2027-28 Cycle
+            </div>
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">0 bytes sent to ext AI</div>
-        </div>
-        <div className="bg-white border border-rose-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-rose-600">Blocked Exports</div>
-          <div className="text-2xl font-bold text-rose-600 mt-1">{posture.blockedExports ?? 0}</div>
-          <div className="text-[11px] text-rose-400 mt-0.5">Prevented exfiltration</div>
-        </div>
-        <div className="bg-white border border-rose-200/80 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="text-xs font-medium text-rose-600">Off-Network Blocks</div>
-          <div className="text-2xl font-bold text-rose-600 mt-1">
-            {posture.blockedNetworkAttempts ?? 0}
+
+          <div className="crm-card rounded-2xl p-4 flex flex-col justify-between">
+            <div className="text-xs font-medium text-stone-500">PII Auto-Scrubbed</div>
+            <div className="text-3xl font-extrabold text-teal-700 mt-2 tracking-tight">
+              {kpis.totalPiiTokensRedacted ?? 0}
+            </div>
+            <div className="text-[11px] text-stone-400 mt-1">0 bytes sent to ext AI</div>
           </div>
-          <div className="text-[11px] text-rose-400 mt-0.5">Perimeter protected</div>
+
+          <div className="crm-card rounded-2xl p-4 border-rose-200/80 flex flex-col justify-between">
+            <div className="text-xs font-medium text-rose-600">Threats Blocked</div>
+            <div className="text-3xl font-extrabold text-rose-600 mt-2 tracking-tight">
+              {totalBlocked}
+            </div>
+            <div className="text-[11px] text-rose-400 mt-1">
+              {posture.blockedExports ?? 0} exports • {posture.blockedNetworkAttempts ?? 0} perimeter
+            </div>
+          </div>
+        </div>
+
+        {/* Obsidian Security & Device Health Gauge Card */}
+        <div className="lg:col-span-4 rounded-2xl bg-[#0C111D] text-white p-5 border border-white/10 shadow-md flex items-center justify-between gap-4 relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-emerald-500/15 blur-2xl"
+          />
+          <div className="relative z-10 min-w-0 space-y-2.5 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-semibold">
+                DPDP &amp; Device Posture
+              </span>
+            </div>
+            <div>
+              <div className="text-sm font-bold text-white">Zero-Leak Compliance</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">
+                {devSummary.activeDevices ?? posture.activeDevices ?? 0} active devices •{' '}
+                {devSummary.activeSessionsCount ?? 0} live session(s)
+              </div>
+            </div>
+            {/* Device Health Split Bar */}
+            <div>
+              <div className="flex justify-between text-[10px] font-mono text-slate-400 mb-1">
+                <span>Trusted Fleet</span>
+                <span className="text-emerald-300">{activeDevicePct}% Active</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 rounded-full transition-all duration-500"
+                  style={{ width: `${activeDevicePct}%` }}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="relative z-10 text-center">
+            <CircularGauge value={kpis.dpdpConsentPct ?? 100} size={74} strokeWidth={7} color="#34D399" />
+            <div className="text-[10px] font-mono text-slate-400 mt-1">DPDP s.6</div>
+          </div>
         </div>
       </div>
 
-      {/* Funnel + Channel Mix */}
+      {/* Charts Grid: Visual Tapered Funnel + Interactive 7-Channel SVG Donut */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+        <div className="lg:col-span-7 crm-card rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-slate-600" />
-              <h2 className="text-sm font-bold text-slate-900">Admissions Conversion Funnel</h2>
+              <BarChart3 className="w-4 h-4 text-teal-700" />
+              <h2 className="text-sm font-bold text-[#0C111D]">Admissions Conversion Funnel</h2>
             </div>
-            <span className="text-xs text-slate-400">New → Enrolled</span>
+            <span className="text-[11px] font-mono text-stone-400">Cumulative Stage Reach</span>
           </div>
+          <VisualConversionFunnel funnel={funnel} />
+        </div>
 
-          <div className="space-y-3.5">
-            {funnel.map((step, idx) => (
-              <div key={step.stage} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold flex items-center justify-center">
-                      {idx + 1}
-                    </span>
-                    <span className="font-semibold text-slate-900">{step.stage}</span>
-                    <span className="text-[11px] text-slate-400">({step.currentCount} current)</span>
-                  </div>
-                  <div className="text-xs">
-                    <strong className="text-slate-900">{step.reachedCount}</strong>{' '}
-                    <span className="text-slate-400">({step.overallPct}%)</span>
-                  </div>
-                </div>
-                <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all ${
-                      step.stage === 'Enrolled' ? 'bg-emerald-500' : 'bg-slate-800'
-                    }`}
-                    style={{ width: `${Math.max(step.overallPct, 5)}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+        <div className="lg:col-span-5 crm-card rounded-2xl p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-teal-700" />
+              <h2 className="text-sm font-bold text-[#0C111D]">7-Channel Activity Mix</h2>
+            </div>
+            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+              Redacted • Local
+            </span>
           </div>
+          <ChannelDonutChart channelCounts={channelCounts} />
+        </div>
+      </div>
 
-          {/* Counsellor Scorecard */}
-          <div className="mt-6 pt-5 border-t border-slate-100">
-            <h3 className="text-xs font-bold text-slate-800 mb-3">Counsellor Scorecard</h3>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="border-b border-slate-100 text-[11px] font-semibold text-slate-400">
-                    <th className="py-2 pr-3">Counsellor</th>
-                    <th className="py-2 px-2 text-right">Assigned</th>
-                    <th className="py-2 px-2 text-right">Visits</th>
-                    <th className="py-2 px-2 text-right">Enrolled</th>
-                    <th className="py-2 px-2 text-right">Conv %</th>
-                    <th className="py-2 pl-2 text-right">SLA %</th>
+      {/* Bottom Row: Counsellor Scorecard + Recent Critical Incidents */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-7 crm-card rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-bold text-[#0C111D]">Counsellor Performance &amp; SLA Health</h2>
+            <span className="text-[11px] text-stone-400">4h 1st-response • 48h follow-up</span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-[#ECEAE4] text-[11px] font-semibold text-stone-400">
+                  <th className="py-2 pr-3">Counsellor</th>
+                  <th className="py-2 px-2 text-right">Assigned</th>
+                  <th className="py-2 px-2 text-right">Visits</th>
+                  <th className="py-2 px-2 text-right">Enrolled</th>
+                  <th className="py-2 px-2 text-right">Conv %</th>
+                  <th className="py-2 pl-3 text-right">SLA Compliance</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F0EEE8]">
+                {counsellorPerf.map((c) => (
+                  <tr key={c.id} className="hover:bg-[#FAF9F6]">
+                    <td className="py-3 pr-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-7 h-7 rounded-lg bg-[#F2F0EA] text-[#0C111D] text-[11px] font-bold flex items-center justify-center shrink-0">
+                          {getInitials(c.name)}
+                        </div>
+                        <div>
+                          <div className="font-bold text-[#0C111D]">{c.name}</div>
+                          <div className="text-[10px] font-mono text-stone-400">{c.employeeCode}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3 px-2 text-right font-mono">{c.assigned}</td>
+                    <td className="py-3 px-2 text-right font-mono">{c.visits}</td>
+                    <td className="py-3 px-2 text-right font-mono font-bold text-emerald-700">
+                      {c.enrolled}
+                    </td>
+                    <td className="py-3 px-2 text-right font-mono">{c.conversionPct}%</td>
+                    <td className="py-3 pl-3">
+                      <div className="flex items-center justify-end gap-2">
+                        <div className="w-20 h-1.5 rounded-full bg-[#ECEAE4] overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${
+                              c.slaCompliancePct < 80 ? 'bg-rose-500' : 'bg-emerald-500'
+                            }`}
+                            style={{ width: `${c.slaCompliancePct}%` }}
+                          />
+                        </div>
+                        <span
+                          className={`font-mono font-bold w-9 text-right ${
+                            c.slaCompliancePct < 80 ? 'text-rose-600' : 'text-emerald-700'
+                          }`}
+                        >
+                          {c.slaCompliancePct}%
+                        </span>
+                      </div>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {counsellorPerf.map((c) => (
-                    <tr key={c.id}>
-                      <td className="py-2.5 pr-3">
-                        <span className="font-semibold text-slate-900">{c.name}</span>
-                      </td>
-                      <td className="py-2.5 px-2 text-right font-mono">{c.assigned}</td>
-                      <td className="py-2.5 px-2 text-right font-mono">{c.visits}</td>
-                      <td className="py-2.5 px-2 text-right font-mono font-bold text-emerald-600">
-                        {c.enrolled}
-                      </td>
-                      <td className="py-2.5 px-2 text-right font-mono">{c.conversionPct}%</td>
-                      <td
-                        className={`py-2.5 pl-2 text-right font-mono font-bold ${
-                          c.slaCompliancePct < 80 ? 'text-rose-600' : 'text-emerald-600'
-                        }`}
-                      >
-                        {c.slaCompliancePct}%
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 
-        {/* Right: Channel Mix + Recent Security Summary */}
-        <div className="lg:col-span-5 space-y-5">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-slate-600" />
-                <h2 className="text-sm font-bold text-slate-900">7-Channel Activity Mix</h2>
-              </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-                Redacted • Local
-              </span>
-            </div>
-            <div className="space-y-3">
-              {channelCounts.map((c) => (
-                <div key={c.channel} className="flex items-center gap-3 text-xs">
-                  <span className="w-24 text-slate-600 font-medium shrink-0">
-                    {CHANNEL_LABELS[c.channel] || c.channel}
-                  </span>
-                  <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-blue-600 rounded-full"
-                      style={{ width: `${Math.round((c.count / maxChannelCount) * 100)}%` }}
-                    />
-                  </div>
-                  <span className="w-7 text-right font-mono font-semibold text-slate-800">
-                    {c.count}
-                  </span>
-                </div>
-              ))}
-            </div>
+        <div className="lg:col-span-5 crm-card rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-3.5">
+            <h2 className="text-sm font-bold text-[#0C111D] flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-rose-600" />
+              Latest Security Alerts
+            </h2>
+            <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">
+              {redFlags.length} critical
+            </span>
           </div>
-
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <ShieldAlert className="w-4 h-4 text-rose-600" />
-                Latest Security Alerts
-              </h2>
-              <span className="text-[11px] font-semibold text-rose-600">{redFlags.length} total</span>
-            </div>
-            <div className="space-y-2.5">
-              {redFlags.slice(0, 3).map((alert) => (
-                <div
-                  key={alert.id}
-                  className="rounded-xl bg-rose-50/50 border border-rose-100 p-3 text-xs"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-rose-700 text-[11px]">
-                      {alert.action}
-                    </span>
-                    <span className="text-[10px] text-slate-400">
-                      {formatIstShortTime(alert.timestamp)}
-                    </span>
-                  </div>
-                  <div className="text-slate-700 mt-0.5">
-                    {alert.userName} • <span className="font-mono text-[11px]">{alert.ipAddress}</span>
-                  </div>
+          <div className="space-y-2.5">
+            {redFlags.slice(0, 4).map((alert) => (
+              <div
+                key={alert.id}
+                className="rounded-xl bg-rose-50/55 border border-rose-200/70 p-3 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono font-bold text-rose-700 text-[11px]">
+                    {alert.action}
+                  </span>
+                  <span className="text-[10px] text-stone-400">
+                    {formatIstShortTime(alert.timestamp)}
+                  </span>
                 </div>
-              ))}
-            </div>
+                <div className="text-stone-700 mt-1 flex items-center justify-between gap-2">
+                  <span className="font-medium truncate">{alert.userName}</span>
+                  <span className="font-mono text-[11px] text-stone-500 shrink-0">{alert.ipAddress}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

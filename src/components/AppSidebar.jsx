@@ -81,19 +81,25 @@ export default function AppSidebar({
   const navItems = getNavItems(user?.role, badges);
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white border-r border-slate-200/80 w-[252px]">
+    <div className="flex flex-col h-full bg-[#0C111D] text-slate-200 border-r border-white/[0.07] w-[256px] relative overflow-hidden">
+      {/* Subtle Top Emerald Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-16 -left-16 w-44 h-44 rounded-full bg-teal-500/15 blur-3xl"
+      />
+
       {/* Brand Header */}
-      <div className="h-[60px] px-5 flex items-center justify-between border-b border-slate-100 shrink-0">
+      <div className="relative z-10 h-[64px] px-5 flex items-center justify-between border-b border-white/[0.07] shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-950/60">
             <ShieldCheck className="w-4 h-4 text-white" />
           </div>
           <div>
-            <div className="text-sm font-bold tracking-tight text-slate-950 leading-none">
+            <div className="text-sm font-extrabold tracking-tight text-white leading-none">
               EduCRM
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5 leading-none">
-              Zero-Leak Admissions
+            <div className="text-[10px] font-mono text-emerald-300/80 mt-1 leading-none">
+              ZERO-LEAK VAULT
             </div>
           </div>
         </div>
@@ -101,7 +107,7 @@ export default function AppSidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -109,8 +115,8 @@ export default function AppSidebar({
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        <div className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+      <nav className="relative z-10 flex-1 px-3 py-5 space-y-1 overflow-y-auto">
+        <div className="px-3 pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500">
           Workspace
         </div>
         {navItems.map((item) => {
@@ -124,24 +130,31 @@ export default function AppSidebar({
                 onSelectTab(item.id);
                 onCloseMobile?.();
               }}
-              className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-all cursor-pointer ${
+              className={`group w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all relative cursor-pointer ${
                 active
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80'
+                  ? 'bg-white/[0.09] text-white border border-white/[0.1] shadow-sm'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
             >
+              {active && (
+                <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-emerald-400" />
+              )}
               <span className="flex items-center gap-2.5 truncate">
-                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-slate-400'}`} />
+                <Icon
+                  className={`w-4 h-4 shrink-0 transition-colors ${
+                    active ? 'text-emerald-400' : 'text-slate-500 group-hover:text-slate-300'
+                  }`}
+                />
                 <span className="truncate">{item.label}</span>
               </span>
               {item.badge !== null && item.badge !== undefined && item.badge > 0 && (
                 <span
-                  className={`text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded-full leading-none ${
-                    active
-                      ? 'bg-white/20 text-white'
-                      : item.badgeAlert
-                        ? 'bg-rose-100 text-rose-700'
-                        : 'bg-slate-100 text-slate-600'
+                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full leading-none ${
+                    item.badgeAlert
+                      ? 'bg-rose-500/20 text-rose-300 border border-rose-400/30'
+                      : active
+                        ? 'bg-emerald-400/20 text-emerald-200'
+                        : 'bg-white/[0.08] text-slate-300'
                   }`}
                 >
                   {item.badge}
@@ -152,49 +165,49 @@ export default function AppSidebar({
         })}
       </nav>
 
-      {/* Bottom: Quiet Zero-Leak Status Card + User Profile & Sign Out */}
-      <div className="p-3 space-y-2.5 border-t border-slate-100">
+      {/* Bottom: Zero-Leak Shield Telemetry + User Footer */}
+      <div className="relative z-10 p-3 space-y-2.5 border-t border-white/[0.07]">
         <button
           type="button"
           onClick={onOpenSecurityLab}
           className={`w-full text-left rounded-xl p-3 border transition-all cursor-pointer ${
             networkMode === 'OFFICE'
-              ? 'bg-emerald-50/60 hover:bg-emerald-50 border-emerald-200/70'
-              : 'bg-rose-50 hover:bg-rose-100/70 border-rose-200'
+              ? 'bg-emerald-500/[0.08] hover:bg-emerald-500/[0.14] border-emerald-400/20'
+              : 'bg-rose-500/15 hover:bg-rose-500/20 border-rose-400/30'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
               {networkMode === 'OFFICE' ? (
-                <Lock className="w-3.5 h-3.5 text-emerald-600" />
+                <Lock className="w-3.5 h-3.5 text-emerald-400" />
               ) : (
-                <ShieldAlert className="w-3.5 h-3.5 text-rose-600" />
+                <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
               )}
               Zero-Leak Shield
             </span>
             <span
-              className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${
+              className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
                 networkMode === 'OFFICE'
-                  ? 'bg-emerald-100 text-emerald-800'
-                  : 'bg-rose-200 text-rose-800'
+                  ? 'bg-emerald-400/20 text-emerald-300'
+                  : 'bg-rose-500/30 text-rose-200'
               }`}
             >
-              {networkMode === 'OFFICE' ? 'Active' : 'Blocked'}
+              {networkMode === 'OFFICE' ? 'ACTIVE' : '403'}
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-            Raw student PII hidden • Exports blocked • Open Security Lab
+          <p className="text-[11px] text-slate-400 mt-1.5 leading-snug">
+            Raw PII hidden • Watermark on • Open Lab
           </p>
         </button>
 
-        <div className="rounded-xl bg-slate-50/80 border border-slate-200/70 p-2.5 flex items-center justify-between gap-2">
+        <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] p-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
               {getInitials(user?.name)}
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-semibold text-slate-900 truncate">{user?.name}</div>
-              <div className="text-[10px] text-slate-500 truncate">
+              <div className="text-xs font-semibold text-white truncate">{user?.name}</div>
+              <div className="text-[10px] text-slate-400 truncate">
                 {ROLE_LABELS[user?.role] || user?.role}
               </div>
             </div>
@@ -203,7 +216,7 @@ export default function AppSidebar({
             type="button"
             onClick={onLogout}
             title="Sign out"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-white border border-transparent hover:border-slate-200 transition-colors shrink-0 cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-300 hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
           </button>
@@ -214,16 +227,14 @@ export default function AppSidebar({
 
   return (
     <>
-      {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:block shrink-0 h-screen sticky top-0 z-20">
         {sidebarContent}
       </aside>
 
-      {/* Mobile Slide-Over Sidebar */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/35 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
             onClick={onCloseMobile}
           />
           <div className="relative z-10 h-full shadow-2xl">{sidebarContent}</div>

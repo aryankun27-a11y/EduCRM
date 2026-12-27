@@ -23,6 +23,7 @@ import {
 import {
   CHANNEL_LABELS,
   INTENT_STYLES,
+  PRIORITY_STYLES,
   STAGE_STYLES,
   formatIstDateTime,
   formatIstDate,
@@ -175,28 +176,34 @@ export default function StudentTimelinePanel({
 
   const activeStageIdx = PIPELINE_STAGES.indexOf(lead.stage);
   const openRemindersCount = (notes || []).filter((n) => n.followUpAt && !n.completed).length;
+  const prio = PRIORITY_STYLES[lead.priority] || PRIORITY_STYLES.MEDIUM;
 
   return (
     <div
       onCopy={handleSensitiveCopy}
-      className="pii-protected bg-white border border-slate-200/80 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden flex flex-col"
+      className="pii-protected crm-card rounded-2xl overflow-hidden flex flex-col"
     >
       {/* Top Student Identity Header */}
-      <div className="p-5 border-b border-slate-100">
+      <div className="p-5 border-b border-[#ECEAE4]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5 min-w-0">
-            <div className="w-11 h-11 rounded-full bg-slate-900 text-white text-sm font-bold flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#0C111D] text-white text-sm font-extrabold flex items-center justify-center shrink-0">
               {getInitials(lead.fullName)}
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-bold text-slate-950 tracking-tight leading-snug">
+                <h2 className="text-lg font-extrabold text-[#0C111D] tracking-tight leading-snug">
                   {lead.fullName}
                 </h2>
-                <span className="font-mono text-[11px] text-slate-400">{lead.id}</span>
+                <span className="font-mono text-[11px] text-stone-400">{lead.id}</span>
+                <span
+                  className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${prio.badge}`}
+                >
+                  {prio.label} Priority
+                </span>
                 <span
                   className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
-                    STAGE_STYLES[lead.stage] || 'bg-slate-100 text-slate-700 border-slate-200'
+                    STAGE_STYLES[lead.stage] || 'bg-stone-100 text-stone-700 border-stone-200'
                   }`}
                 >
                   {lead.stage}
@@ -208,54 +215,56 @@ export default function StudentTimelinePanel({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-600 mt-1">
-                <strong className="font-semibold text-slate-900">{lead.programInterest}</strong> ({lead.degreeLevel}) • {lead.entranceExam} • {lead.city}, {lead.state}
+              <p className="text-xs text-stone-600 mt-1">
+                <strong className="font-semibold text-[#0C111D]">{lead.programInterest}</strong> ({lead.degreeLevel}) • {lead.entranceExam} • {lead.city}, {lead.state}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
               <ShieldCheck className="w-3.5 h-3.5" />
               DPDP Consent Verified
             </span>
           </div>
         </div>
 
-        {/* Protected Contact Bar + One-Click Action Proxy */}
-        <div className="mt-4 rounded-xl bg-slate-50/90 border border-slate-200/70 p-3 flex flex-wrap items-center justify-between gap-3">
+        {/* Signature Obsidian Protected Contact Vault Bar + One-Click Action Proxy */}
+        <div className="mt-4 rounded-xl bg-[#0C111D] text-white p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-            <div className="flex items-center gap-2">
-              <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center shrink-0">
+                <Lock className="w-3.5 h-3.5 text-emerald-400" />
+              </div>
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-slate-400 block leading-none">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block leading-none">
                   Masked Mobile
                 </span>
-                <span className="font-mono font-semibold text-slate-900 mt-0.5 block">
+                <span className="font-mono font-semibold text-white mt-0.5 block">
                   {lead.maskedPhone}
                 </span>
               </div>
             </div>
 
-            <div className="h-6 w-px bg-slate-200 hidden sm:block" />
+            <div className="h-6 w-px bg-white/10 hidden sm:block" />
 
             <div>
-              <span className="text-[10px] uppercase tracking-wider text-slate-400 block leading-none">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block leading-none">
                 Masked Email
               </span>
-              <span className="font-mono font-semibold text-slate-800 mt-0.5 block">
+              <span className="font-mono font-semibold text-slate-200 mt-0.5 block">
                 {lead.maskedEmail}
               </span>
             </div>
 
             {lead.guardianName && (
               <>
-                <div className="h-6 w-px bg-slate-200 hidden xl:block" />
+                <div className="h-6 w-px bg-white/10 hidden xl:block" />
                 <div className="hidden sm:block">
-                  <span className="text-[10px] uppercase tracking-wider text-slate-400 block leading-none">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block leading-none">
                     Guardian ({lead.guardianName})
                   </span>
-                  <span className="font-mono font-medium text-slate-700 mt-0.5 block">
+                  <span className="font-mono font-medium text-slate-300 mt-0.5 block">
                     {lead.maskedGuardianPhone}
                   </span>
                 </div>
@@ -268,7 +277,7 @@ export default function StudentTimelinePanel({
             <button
               type="button"
               onClick={() => onTriggerProxy(lead, 'CALL')}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-[#0C111D] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Phone className="w-3.5 h-3.5" />
               Call
@@ -276,7 +285,7 @@ export default function StudentTimelinePanel({
             <button
               type="button"
               onClick={() => onTriggerProxy(lead, 'WHATSAPP')}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0C111D] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               WhatsApp
@@ -284,23 +293,23 @@ export default function StudentTimelinePanel({
             <button
               type="button"
               onClick={() => onTriggerProxy(lead, 'SMS')}
-              className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Smartphone className="w-3.5 h-3.5 text-blue-600" />
+              <Smartphone className="w-3.5 h-3.5 text-teal-300" />
               SMS
             </button>
             <button
               type="button"
               onClick={() => onTriggerProxy(lead, 'EMAIL')}
-              className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Mail className="w-3.5 h-3.5 text-indigo-600" />
+              <Mail className="w-3.5 h-3.5 text-amber-300" />
               Email
             </button>
           </div>
         </div>
 
-        {/* Clean Pipeline Stage Stepper */}
+        {/* Clean Connected Pipeline Stage Stepper */}
         <div className="mt-4">
           <div className="grid grid-cols-5 gap-1.5">
             {PIPELINE_STAGES.map((stage, idx) => {
@@ -312,12 +321,12 @@ export default function StudentTimelinePanel({
                   type="button"
                   disabled={updatingStage}
                   onClick={() => handleStageSelect(stage)}
-                  className={`px-2 py-1.5 rounded-lg border text-xs font-semibold text-center transition-all cursor-pointer ${
+                  className={`px-2 py-2 rounded-xl border text-xs font-semibold text-center transition-all cursor-pointer ${
                     isCurrent
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                      ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
                       : isCompleted
                         ? 'bg-emerald-50/80 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
-                        : 'bg-white text-slate-500 border-slate-200 hover:border-slate-300 hover:text-slate-800'
+                        : 'bg-[#FAF9F6] text-stone-500 border-[#E7E5DF] hover:border-stone-300 hover:text-[#0C111D]'
                   }`}
                 >
                   <span className="inline-flex items-center justify-center gap-1 truncate">

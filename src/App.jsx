@@ -442,7 +442,7 @@ export default function App() {
           setActiveTab('queue');
           setCaptureModalTrigger((n) => n + 1);
         }}
-        className="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+        className="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
       >
         <UserPlus className="w-3.5 h-3.5" />
         <span className="hidden sm:inline">Add Student</span>
@@ -451,15 +451,15 @@ export default function App() {
       <button
         type="button"
         onClick={() => handleOpenSimulateDrawer('')}
-        className="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+        className="px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 text-stone-700 hover:text-teal-800 border border-[#E2DFD7] hover:border-teal-300 text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
       >
-        <Radio className="w-3.5 h-3.5 text-blue-600" />
+        <Radio className="w-3.5 h-3.5 text-teal-600" />
         <span className="hidden sm:inline">Simulate Event</span>
       </button>
     );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex relative">
+    <div className="min-h-screen bg-[#F6F5F1] text-[#0C111D] flex relative">
       {/* Subtle Repeating Security Watermark */}
       <SecurityWatermark
         user={activeUser}
