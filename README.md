@@ -44,54 +44,29 @@ Instead of exposing raw applicant mobile numbers, parent numbers, and email addr
 
 ---
 
-## Quickstart
+## Live Access & Testing
 
-### Prerequisites
-- **Node.js v22.5+ / v24+** (`node -v`)
-- **npm v10+** (`npm -v`)
-
-### 1. Install Dependencies
-```bash
-npm install
-```
-
-### 2. Seed Synthetic Indian Admissions Data
-```bash
-node --no-warnings seed.js --reset
-```
-Seeds 5 staff roles, 6 campus devices (5 active, 1 revoked), **26 synthetic Indian student leads** across Indian states/entrance exams (including 4 unassigned queue leads and SLA-breached leads), **41 multi-channel interactions** across all 7 channels, and **8 hash-chained audit records** (including 2 pre-seeded critical alerts).
-
-### 3. Build & Run (Single Self-Hosted Process — Recommended)
-```bash
-npm run build
-npm start
-```
-Open **http://127.0.0.1:3001** in your browser.
-
-### Optional: Development Mode (Hot Reload)
-```bash
-npm run dev
-```
-- API Server: `http://127.0.0.1:3001`
-- Vite UI Dev Server: `http://127.0.0.1:5173` (proxies `/api/*` to `:3001`)
-
-### 4. Run Automated Security & Zero-PII Verification Suite
-```bash
-npm run verify
-```
-Verifies CIDR + device 403 gating, zero raw PII across every API endpoint, row-level RBAC isolation, bulk CSV/JSON 403 export blocking, live local PII redaction on `/api/gateway/ingest`, SQLite audit trigger immutability, and SHA-256 hash chain integrity.
+- **Live Website:** https://educrm-zero-trust.onrender.com
+- **Judge & Tester Credentials:** See [TESTER_CREDENTIALS.md](./TESTER_CREDENTIALS.md) for authorized staff Gmail accounts and the `CAMPUS-2027` device enrollment code.
 
 ---
 
 ## 3-Minute Judge Demo Walkthrough
 
-1. **Zero Raw PII & DevTools Proof**: Open Chrome DevTools → Network tab → inspect `GET /api/leads`. Confirm zero raw 10-digit phone numbers or raw emails exist anywhere in the JSON response; check `X-PII-Policy: ZERO-RAW-CLIENT-PII` headers and subtle diagonal counsellor watermark.
-2. **Action-Only Proxy**: As `Counsellor (Ananya)`, select `LD-1001 Aarav Sharma` and click **Call** or **WhatsApp**. Dispatch an approved template — observe `proxyRefId`, masked destination, and immediate timeline entry without revealing contact info.
-3. **Unified Omnichannel Gateway + Local Redaction**: Click **+ Simulate Incoming Event** in the top bar → select **"PII Leak Stress Test (WhatsApp)"** (contains raw email, Indian mobile, and Aadhaar) → click **Fire Live Event to Gateway**. Watch `[REDACTED-EMAIL]`, `[REDACTED-PHONE]`, and `[REDACTED-AADHAAR]` appear instantaneously on the timeline tagged **`Redacted • Local`** + `SCHOLARSHIP_INQUIRY`.
-4. **Anti-Exfiltration Export Block**: Click **Export CSV** or **Export JSON** → observe genuine **HTTP 403 Forbidden** response with an Audit Event ID. Try pressing `Ctrl+C` on student fields to trigger copy protection.
-5. **Zero-Trust Device & Network Gate**: Toggle **"Off-Network / Unregistered Device"** in the top bar → observe the genuine **HTTP 403 Access Blocked** screen showing failed CIDR & Device Registry checks plus the newly written Audit Event ID.
-6. **Team Lead Queue & Round-Robin**: Return to **Office Network**, switch role to **Team Lead**, inspect SLA-breached leads, click **Run Round-Robin (4 Unassigned)** to distribute queued leads evenly, or capture a new lead with DPDP consent.
-7. **Manager Funnel & Cryptographic Audit Verification**: Switch role to **Manager** → inspect the conversion funnel, verify that your **Blocked Export** and **Off-Network Access** alerts are red-flagged at the top, and click **Verify SHA-256 Audit Chain**.
+1. **Unregistered Device Block (HTTP 403):** Open https://educrm-zero-trust.onrender.com in a fresh browser and try signing in before registering — observe the genuine **HTTP 403 Sign-In Blocked** screen and recorded Audit Event ID.
+2. **Real Browser Device Enrollment:** Click **Back to Login & Register This Device** → **Register Device** → name your laptop/phone, enter Campus Enrollment Code **`CAMPUS-2027`**, and register. Sign in as **Ananya (`ananya.counsellor@gmail.com`)**.
+3. **Zero Raw PII & DevTools Proof:** Open Chrome DevTools → Network tab → inspect `GET /api/leads`. Confirm zero raw 10-digit phone numbers or raw emails exist anywhere in the JSON response; check `X-PII-Policy: ZERO-RAW-CLIENT-PII` headers and the subtle repeating diagonal watermark.
+4. **Action-Only Proxy & Auto-Redacting Notes:** Select `Aarav Sharma` and click **Call** or **WhatsApp** to dispatch via masked proxy without exposing contact info. In **Notes & Follow-ups**, save a note containing a fake phone/email and watch it scrub locally to `[REDACTED-PHONE]` / `[REDACTED-EMAIL]`.
+5. **Security & Demo Lab (Anti-Exfiltration & Omnichannel Bus):** Click **Security & Demo Lab** (top right) to test **CSV/JSON Export Block (HTTP 403)**, fire the **PII Leak Stress Test (WhatsApp)** (`Redacted • Local`), or toggle **Off-Network / Unregistered Device (HTTP 403)**.
+6. **Manager Live Devices & Sessions + Cryptographic Audit Verification:** Sign in as **Dr. Meera (`meera.director@gmail.com`)** → open **Devices & Sessions** to see your **own real laptop/phone, OS, IP, and active session live** (with 1-click **Revoke**) → open **Security & Audit** and click **Verify SHA-256 Audit Chain**.
+
+---
+
+## Automated Security Verification
+Run the 13-check zero-trust, zero-PII, device enrollment, RBAC, and audit immutability test suite:
+```bash
+npm run verify
+```
 
 ---
 
@@ -119,8 +94,10 @@ EduCRM includes a ready-to-run [Dockerfile](./Dockerfile) (`node:24-slim`) and R
 
 ## API Surface Summary
 - `GET /api/health` — Service health probe (no PII)
-- `GET /api/demo/context` — Non-sensitive staff switcher & network profile metadata
+- `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout` — Gmail + password session authentication & revocation
+- `GET /api/devices/status`, `POST /api/devices/enroll`, `GET /api/devices`, `PATCH /api/devices/:deviceToken/status`, `POST /api/devices/sessions/revoke` — Real browser device enrollment, live session monitoring, and 1-click revocation
 - `GET /api/leads`, `GET /api/leads/:id`, `PATCH /api/leads/:id/stage`, `POST /api/leads` — Strictly masked, RBAC-scoped lead operations
+- `GET /api/notes/upcoming`, `GET /api/notes/lead/:leadId`, `POST /api/notes`, `PATCH /api/notes/:noteId` — Auto-redacting counsellor notes & follow-up reminders
 - `GET /api/actions/templates`, `POST /api/actions/dispatch` — Action-Only Proxy gateway (`CALL`, `WHATSAPP`, `SMS`, `EMAIL`)
 - `POST /api/gateway/ingest`, `GET /api/gateway/leads-index` — Unified 7-channel normalized ingestion bus + local PII redactor
 - `GET /api/team/overview`, `POST /api/team/round-robin`, `POST /api/team/reassign` — Team Lead queue & allocation APIs

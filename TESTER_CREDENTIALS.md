@@ -9,7 +9,6 @@
 | Field | Value |
 | :--- | :--- |
 | **Live Hosted URL** | https://educrm-zero-trust.onrender.com |
-| **Local Dev URL** | http://127.0.0.1:3001 |
 | **Campus Enrollment Code** | `CAMPUS-2027` |
 | **Shared Staff Password** | `EduCRM@2027` |
 
